@@ -214,6 +214,208 @@ const storeStyles = `
   }
 `;
 
+// Visual do painel admin. A cor de destaque (--ad-accent) vem da cor da marca de cada loja.
+const adminStyles = `
+  .ad { --ad-accent: #8B1A1A; --ad-bg: #F4F5F7; --ad-line: #E6E7EB; --ad-soft: #F3F4F6; --ad-text: #111827; --ad-muted: #6B7280; --ad-shadow: 0 1px 2px rgba(16,24,40,.05); --brand: var(--ad-accent); --bg: var(--ad-soft);
+    color-scheme: light; display: flex; height: 100vh; width: 100%; background: var(--ad-bg); color: var(--ad-text); overflow: hidden; font-family: 'Inter', sans-serif; font-size: 14px; }
+  .ad h1, .ad h2, .ad h3, .ad h4 { color: var(--ad-text); letter-spacing: -.2px; }
+  .ad h3 { font-size: 16px; font-weight: 700 !important; }
+  .ad input:not([type=color]):not([type=checkbox]):not([type=file]):not([type=radio]), .ad select, .ad textarea { border: 1px solid #D5D8DE !important; border-radius: 10px !important; background-color: #fff; color: var(--ad-text); transition: border-color .15s ease, box-shadow .15s ease; }
+  .ad input:not([type=color]):not([type=checkbox]):not([type=file]):focus, .ad select:focus, .ad textarea:focus { border-color: var(--ad-accent) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ad-accent) 16%, transparent); outline: none; }
+  .ad input[type=color] { border: 1px solid var(--ad-line) !important; padding: 3px; background: #fff; }
+  .ad button { font-family: inherit; }
+  .ad svg { flex-shrink: 0; }
+
+  .ad-side { width: 252px; flex-shrink: 0; background: #15110F; color: #fff; display: flex; flex-direction: column; padding: 16px 12px; gap: 4px; z-index: 600; }
+  .ad-brand { display: flex; align-items: center; gap: 11px; padding: 6px 8px 16px; margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .ad-brand-logo { width: 40px; height: 40px; border-radius: 11px; background: #fff; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .ad-brand-logo.c { border-radius: 50%; }
+  .ad-brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+  .ad-brand-txt { min-width: 0; }
+  .ad-brand-txt b { display: block; color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ad-brand-txt small { color: rgba(255,255,255,.5); font-size: 11.5px; }
+  .ad-nav { flex: 1; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; }
+  .ad-nav-lbl { color: rgba(255,255,255,.35); font-size: 10.5px; font-weight: 700; letter-spacing: .9px; text-transform: uppercase; padding: 12px 12px 6px; }
+  .ad-nav button { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border-radius: 10px; border: none; background: transparent; color: rgba(255,255,255,.64); font-size: 14px; font-weight: 500; cursor: pointer; text-align: left; transition: background .15s ease, color .15s ease; }
+  .ad-nav button:hover { background: rgba(255,255,255,.06); color: #fff; }
+  .ad-nav button.on { background: rgba(255,255,255,.1); color: #fff; font-weight: 600; }
+  .ad-nav button.on::before { content: ""; position: absolute; left: -12px; top: 9px; bottom: 9px; width: 3px; border-radius: 0 3px 3px 0; background: var(--ad-accent); }
+  .ad-nav button.on svg { color: var(--ad-accent); filter: brightness(1.35); }
+  .ad-side-foot { border-top: 1px solid rgba(255,255,255,.08); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .ad-open { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.04); color: #fff; cursor: pointer; font-size: 13px; font-weight: 600; text-align: left; }
+  .ad-open small { display: block; color: rgba(255,255,255,.5); font-size: 11.5px; font-weight: 400; }
+  .ad-out { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border-radius: 10px; border: none; background: transparent; color: rgba(255,255,255,.55); font-size: 14px; cursor: pointer; text-align: left; }
+  .ad-out:hover { color: #fff; background: rgba(255,255,255,.06); }
+
+  .ad-label { display: block; font-size: 12.5px; font-weight: 600; color: #374151; margin-bottom: 6px; }
+  .ad-tg { display: inline-block; position: relative; width: 38px; height: 22px; border-radius: 999px; background: #D1D5DB; border: none; cursor: pointer; flex-shrink: 0; transition: background .2s ease; padding: 0; }
+  .ad-tg::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s ease; }
+  .ad-tg.on { background: #16A34A; }
+  .ad-tg.on::after { transform: translateX(16px); }
+  .ad-open .ad-tg { margin-left: auto; background: rgba(255,255,255,.18); }
+  .ad-open .ad-tg.on { background: #22C55E; }
+
+  .ad-main { flex: 1; min-width: 0; overflow: auto; }
+  .ad-head { position: sticky; top: 0; z-index: 100; background: rgba(244,245,247,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--ad-line); padding: 14px 28px; display: flex; align-items: center; gap: 14px; }
+  .ad-head h1 { font-size: 20px; font-weight: 700; line-height: 1.2; }
+  .ad-head p { color: var(--ad-muted); font-size: 13px; margin-top: 2px; }
+  .ad-head-act { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+  .ad-burger { display: none; }
+  .ad-body { padding: 24px 28px 64px; max-width: 1200px; }
+
+  .ad-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--ad-soft); color: #374151; white-space: nowrap; }
+  .ad-pill i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .ad-pill.ok { background: #DCFCE7; color: #15803D; }
+  .ad-pill.off { background: #FEE2E2; color: #B91C1C; }
+  .ad-pill.warn { background: #FEF3C7; color: #B45309; }
+  .ad-pill.info { background: #DBEAFE; color: #1D4ED8; }
+  .ad-pill.dark { background: #111827; color: #fff; }
+
+  .ad-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--ad-accent); color: #fff; border: 1px solid transparent; border-radius: 10px; padding: 9px 16px; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; text-decoration: none; transition: filter .15s ease, background .15s ease; }
+  .ad-btn:hover { filter: brightness(1.08); }
+  .ad-btn:disabled { opacity: .6; cursor: default; }
+  .ad-btn.ghost { background: #fff; color: var(--ad-text); border-color: var(--ad-line); box-shadow: var(--ad-shadow); }
+  .ad-btn.ghost:hover { background: #F9FAFB; filter: none; }
+  .ad-btn.sm { padding: 7px 12px; font-size: 13px; }
+  .ad-ib { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; border: 1px solid transparent; background: transparent; color: #4B5563; cursor: pointer; transition: background .15s ease, color .15s ease; }
+  .ad-ib:hover { background: var(--ad-soft); color: var(--ad-text); }
+  .ad-ib:disabled { opacity: .3; cursor: default; background: transparent; }
+  .ad-ib.danger:hover { background: #FEE2E2; color: #B91C1C; }
+
+  .ad-card { background: #fff; border: 1px solid var(--ad-line); border-radius: 14px; padding: 20px; box-shadow: var(--ad-shadow); }
+  .ad-card-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .ad-card-h h3 { margin: 0 !important; }
+  .ad-link { background: none; border: none; color: var(--ad-accent); font-weight: 600; font-size: 13px; cursor: pointer; padding: 0; }
+
+  .ad-hello { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; background: #15110F; color: #fff; border-radius: 16px; padding: 22px 24px; margin-bottom: 18px; position: relative; overflow: hidden; }
+  .ad-hello::after { content: ""; position: absolute; right: -60px; top: -80px; width: 260px; height: 260px; border-radius: 50%; background: var(--ad-accent); opacity: .35; filter: blur(40px); }
+  .ad-hello > * { position: relative; z-index: 1; }
+  .ad-hello h2 { color: #fff; font-size: 20px; font-weight: 700; }
+  .ad-hello p { color: rgba(255,255,255,.65); font-size: 13.5px; margin-top: 4px; }
+  .ad-hello-url { display: flex; align-items: center; gap: 8px; margin-left: auto; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 6px 6px 6px 14px; max-width: 100%; }
+  .ad-hello-url span { font-size: 13px; color: rgba(255,255,255,.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .ad-hello-url .ad-btn.ghost { background: rgba(255,255,255,.12); color: #fff; border-color: transparent; box-shadow: none; }
+  .ad-hello-url .ad-btn.ghost:hover { background: rgba(255,255,255,.2); }
+
+  .ad-stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-bottom: 18px; }
+  .ad-stat { background: #fff; border: 1px solid var(--ad-line); border-radius: 14px; padding: 16px 18px; box-shadow: var(--ad-shadow); }
+  .ad-stat-top { display: flex; align-items: center; justify-content: space-between; color: var(--ad-muted); font-size: 13px; font-weight: 500; }
+  .ad-stat-ico { width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--ad-accent) 10%, #fff); color: var(--ad-accent); }
+  .ad-stat b { display: block; font-size: 26px; font-weight: 700; margin-top: 10px; letter-spacing: -.5px; }
+  .ad-stat small { color: var(--ad-muted); font-size: 12.5px; }
+  .ad-cols { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); gap: 14px; align-items: start; }
+  .ad-orow { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--ad-line); }
+  .ad-orow:first-child { border-top: none; }
+  .ad-ava { width: 36px; height: 36px; border-radius: 50%; background: var(--ad-soft); color: #374151; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; }
+  .ad-orow-txt { flex: 1; min-width: 0; }
+  .ad-orow-txt b { display: block; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ad-orow-txt small { color: var(--ad-muted); font-size: 12.5px; }
+  .ad-orow-v { font-weight: 700; font-size: 14px; white-space: nowrap; }
+  .ad-empty { text-align: center; color: var(--ad-muted); padding: 28px 12px; font-size: 13.5px; }
+  .ad-empty svg { color: #C4C8CF; margin-bottom: 8px; }
+  .ad-check { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 0; border: none; border-top: 1px solid var(--ad-line); background: none; cursor: pointer; text-align: left; font-size: 14px; color: var(--ad-text); }
+  .ad-check:first-of-type { border-top: none; }
+  .ad-check i { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 2px solid #D1D5DB; color: #fff; }
+  .ad-check.done i { background: #16A34A; border-color: #16A34A; }
+  .ad-check.done span { color: var(--ad-muted); }
+  .ad-check em { margin-left: auto; font-style: normal; color: var(--ad-accent); font-size: 12.5px; font-weight: 600; }
+  .ad-prog { height: 6px; border-radius: 99px; background: var(--ad-soft); overflow: hidden; margin: 4px 0 10px; }
+  .ad-prog div { height: 100%; background: #16A34A; border-radius: 99px; }
+
+  .ad-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+  .ad-search { position: relative; flex: 1; min-width: 220px; max-width: 380px; }
+  .ad-search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #9CA3AF; pointer-events: none; }
+  .ad-search input { width: 100%; padding: 9px 12px 9px 38px; font-size: 14px; outline: none; }
+  .ad-tools select { padding: 9px 12px; font-size: 14px; outline: none; }
+  .ad-count { color: var(--ad-muted); font-size: 13px; }
+  .ad-sec { margin-bottom: 22px; }
+  .ad-sec-h { display: flex; align-items: baseline; gap: 10px; margin: 0 2px 10px; }
+  .ad-sec-h h3 { font-size: 15px; }
+  .ad-sec-h span { color: var(--ad-muted); font-size: 12.5px; }
+  .ad-list { background: #fff; border: 1px solid var(--ad-line); border-radius: 14px; box-shadow: var(--ad-shadow); overflow: hidden; }
+  .ad-prow { display: grid; grid-template-columns: 56px minmax(0,1fr) 110px 150px auto; align-items: center; gap: 16px; padding: 12px 16px; border-top: 1px solid var(--ad-line); transition: background .15s ease; }
+  .ad-prow:first-child { border-top: none; }
+  .ad-prow:hover { background: #FAFAFB; }
+  .ad-prow.off .ad-prow-img, .ad-prow.off .ad-prow-txt { opacity: .5; }
+  .ad-prow-img { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; background: var(--ad-soft); }
+  .ad-prow-txt b { display: block; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ad-prow-txt p { color: var(--ad-muted); font-size: 12.5px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ad-prow-tags { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+  .ad-prow-tags .ad-pill { font-size: 11px; padding: 2px 8px; }
+  .ad-prow-price { font-weight: 700; font-size: 14px; }
+  .ad-prow-sw { display: flex; flex-direction: column; gap: 7px; }
+  .ad-prow-sw label { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #4B5563; cursor: pointer; white-space: nowrap; }
+  .ad-prow-sw .ad-tg { width: 32px; height: 18px; }
+  .ad-prow-sw .ad-tg::after { width: 12px; height: 12px; }
+  .ad-prow-sw .ad-tg.on::after { transform: translateX(14px); }
+  .ad-prow-sw .ad-tg.warn.on { background: #D97706; }
+  .ad-prow-act { display: flex; align-items: center; gap: 2px; }
+
+  .ad-modal { position: fixed; inset: 0; z-index: 800; background: rgba(17,24,39,.5); display: flex; align-items: flex-start; justify-content: center; padding: 40px 18px; overflow-y: auto; }
+  .ad-dialog { background: #fff; border-radius: 16px; width: 100%; max-width: 620px; box-shadow: 0 24px 60px rgba(0,0,0,.25); }
+  .ad-form h3 { font-size: 18px; margin-bottom: 18px !important; }
+  .ad-form label { color: #374151 !important; font-weight: 600 !important; font-size: 12.5px !important; }
+
+  .ad-toast { position: fixed; right: 22px; bottom: 22px; z-index: 9999; display: flex; align-items: center; gap: 10px; background: #111827; color: #fff; padding: 12px 16px; border-radius: 12px; font-weight: 500; font-size: 14px; box-shadow: 0 12px 30px rgba(0,0,0,.25); animation: adIn .25s ease both; }
+  .ad-toast i { width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #16A34A; flex-shrink: 0; }
+  .ad-toast.error i { background: #DC2626; }
+  @keyframes adIn { from { transform: translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .ad-veil { display: none; }
+
+  .ad-order-st { display: flex; gap: 4px; margin: 12px 0 2px; }
+  .ad-order-st span { flex: 1; height: 4px; border-radius: 99px; background: var(--ad-soft); }
+  .ad-order-st span.on { background: var(--ad-accent); }
+
+  @media (max-width: 1100px) { .ad-stats { grid-template-columns: repeat(2, minmax(0,1fr)); } .ad-cols { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) {
+    .ad-side { position: fixed; top: 0; bottom: 0; left: 0; transform: translateX(-100%); transition: transform .25s ease; box-shadow: 0 0 40px rgba(0,0,0,.3); }
+    .ad-side.open { transform: none; }
+    .ad-veil.open { display: block; position: fixed; inset: 0; z-index: 550; background: rgba(0,0,0,.4); }
+    .ad-burger { display: inline-flex; }
+    .ad-head { padding: 12px 16px; }
+    .ad-head p, .ad-head .ad-hide-sm { display: none; }
+    .ad-body { padding: 18px 16px 64px; }
+    .ad-prow { grid-template-columns: 48px minmax(0,1fr) auto; gap: 12px; }
+    .ad-prow-img { width: 48px; height: 48px; }
+    .ad-prow-price { grid-column: 3; grid-row: 1; }
+    .ad-prow-sw { grid-column: 2 / 4; flex-direction: row; gap: 16px; }
+    .ad-prow-act { grid-column: 1 / 4; justify-content: flex-end; border-top: 1px dashed var(--ad-line); padding-top: 6px; }
+    .ad-hello-url { margin-left: 0; width: 100%; }
+  }
+  @media (max-width: 560px) { .ad-stats { grid-template-columns: 1fr 1fr; gap: 10px; } .ad-stat b { font-size: 22px; } }
+`;
+
+const AD_ICONS = {
+  home: "M3 10.5 12 3l9 7.5M5 9.5V20h14V9.5M9.5 20v-6h5v6",
+  box: "M21 8 12 3 3 8v8l9 5 9-5V8ZM3 8l9 5 9-5M12 13v8",
+  list: "M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01",
+  ticket: "M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4V8ZM14 6v12",
+  truck: "M3 6h11v10H3zM14 10h4l3 3v3h-7M7.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM17.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z",
+  store: "M4 9.5 5.5 4h13L20 9.5M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M5 11.5V20h14v-8.5M10 20v-5h4v5",
+  receipt: "M6 3h12v18l-3-2-3 2-3-2-3 2V3ZM9 8h6M9 12h6M9 16h3",
+  logout: "M15 4h4v16h-4M10 17l5-5-5-5M15 12H3",
+  ext: "M14 4h6v6M20 4l-9 9M18 14v6H4V6h6",
+  menu: "M4 6h16M4 12h16M4 18h16",
+  search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM20 20l-4-4",
+  plus: "M12 5v14M5 12h14",
+  edit: "M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4",
+  trash: "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3",
+  up: "M12 19V5M6 11l6-6 6 6",
+  down: "M12 5v14M6 13l6 6 6-6",
+  copy: "M9 9h11v11H9zM5 15H4V4h11v1",
+  check: "M5 12.5 10 17l9-10",
+  x: "M6 6l12 12M18 6 6 18",
+  bag: "M5 8h14l-1 12H6L5 8ZM9 8V6a3 3 0 0 1 6 0v2",
+  cash: "M3 7h18v10H3zM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM6 10v.01M18 14v.01",
+  refresh: "M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4",
+  pin: "M12 21s7-6.1 7-11.5a7 7 0 1 0-14 0C5 14.9 12 21 12 21ZM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
+  wa: "M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z",
+};
+function Ico({n,s=18,w=1.8}){
+  return <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={AD_ICONS[n]} /></svg>;
+}
+
+
 const DEFAULT_STORE = {
   name: "Meu Restaurante",
   slogan: "O sabor que você ama, na porta da sua casa",
@@ -280,15 +482,9 @@ const DEFAULT_CATEGORIES = [
   { id: 4, name: "🍰 Sobremesas", order: 4 },
 ];
 
-const TAG_COLORS = { bestseller: "var(--brand)", new: "#2ECC71", promo: "#F59E0B" };
 const TAG_LABELS = { bestseller: "Mais Vendido", new: "Novo", promo: "Promoção" };
 const STATUS_FLOW = ["received","accepted","preparing","delivering","delivered"];
 const STATUS_LABELS = { received:"Recebido", accepted:"Aceito", preparing:"Preparando", delivering:"A caminho", delivered:"Entregue" };
-
-function Badge({ tag }) {
-  if (!tag) return null;
-  return <span style={{background:TAG_COLORS[tag],color:"#fff",fontSize:10,fontWeight:700,padding:"2px 8px",borderRadius:20,textTransform:"uppercase"}}>{TAG_LABELS[tag]}</span>;
-}
 
 function ImageUpload({ value, onChange, style }) {
   const ref = useRef();
@@ -1149,19 +1345,19 @@ function ComplementEditor({value,onChange}){
       {groups.map(g=>(
         <div key={g.id} style={{background:"var(--bg)",borderRadius:12,padding:16,marginBottom:12}}>
           <div style={{display:"flex",gap:8,marginBottom:12,alignItems:"center"}}>
-            <input value={g.title} onChange={e=>upd(groups.map(x=>x.id===g.id?{...x,title:e.target.value}:x))} style={{flex:1,border:"2px solid #E5DDD5",borderRadius:8,padding:"8px 12px",outline:"none",fontSize:14,fontWeight:700}} placeholder="Nome do grupo" />
-            <input type="number" value={g.max} onChange={e=>upd(groups.map(x=>x.id===g.id?{...x,max:parseInt(e.target.value)||1}:x))} style={{width:60,border:"2px solid #E5DDD5",borderRadius:8,padding:8,outline:"none",fontSize:14,textAlign:"center"}} min={1} title="Máximo" />
+            <input value={g.title} onChange={e=>upd(groups.map(x=>x.id===g.id?{...x,title:e.target.value}:x))} style={{flex:1,border:"1px solid #D5D8DE",borderRadius:8,padding:"8px 12px",outline:"none",fontSize:14,fontWeight:700}} placeholder="Nome do grupo" />
+            <input type="number" value={g.max} onChange={e=>upd(groups.map(x=>x.id===g.id?{...x,max:parseInt(e.target.value)||1}:x))} style={{width:60,border:"1px solid #D5D8DE",borderRadius:8,padding:8,outline:"none",fontSize:14,textAlign:"center"}} min={1} title="Máximo" />
             <button onClick={()=>upd(groups.filter(x=>x.id!==g.id))} style={{background:"#FEE2E2",border:"none",borderRadius:8,padding:"8px 12px",cursor:"pointer",color:"#991B1B",fontWeight:700}}>✕</button>
           </div>
           {g.options.map((opt,oi)=>(
             <div key={oi} style={{display:"flex",gap:8,marginBottom:8}}>
-              <input value={opt.name} onChange={e=>upd(groups.map(x=>x.id===g.id?{...x,options:x.options.map((o,i)=>i===oi?{...o,name:e.target.value}:o)}:x))} style={{flex:1,border:"2px solid #E5DDD5",borderRadius:8,padding:"7px 12px",outline:"none",fontSize:13,textDecoration:opt.sold_out?"line-through":"none",color:opt.sold_out?"#9B8B7A":"#1A1A1A"}} placeholder="Nome" />
-              <input type="number" value={opt.price} onChange={e=>upd(groups.map(x=>x.id===g.id?{...x,options:x.options.map((o,i)=>i===oi?{...o,price:parseFloat(e.target.value)||0}:o)}:x))} style={{width:70,border:"2px solid #E5DDD5",borderRadius:8,padding:7,outline:"none",fontSize:13,textAlign:"center"}} step="0.01" placeholder="R$" />
+              <input value={opt.name} onChange={e=>upd(groups.map(x=>x.id===g.id?{...x,options:x.options.map((o,i)=>i===oi?{...o,name:e.target.value}:o)}:x))} style={{flex:1,border:"1px solid #D5D8DE",borderRadius:8,padding:"7px 12px",outline:"none",fontSize:13,textDecoration:opt.sold_out?"line-through":"none",color:opt.sold_out?"#6B7280":"#1A1A1A"}} placeholder="Nome" />
+              <input type="number" value={opt.price} onChange={e=>upd(groups.map(x=>x.id===g.id?{...x,options:x.options.map((o,i)=>i===oi?{...o,price:parseFloat(e.target.value)||0}:o)}:x))} style={{width:70,border:"1px solid #D5D8DE",borderRadius:8,padding:7,outline:"none",fontSize:13,textAlign:"center"}} step="0.01" placeholder="R$" />
               <button onClick={()=>upd(groups.map(x=>x.id===g.id?{...x,options:x.options.map((o,i)=>i===oi?{...o,sold_out:!o.sold_out}:o)}:x))} title={opt.sold_out?"Marcar como disponível":"Marcar como esgotado"} style={{background:opt.sold_out?"#1A1A1A":"var(--bg)",color:opt.sold_out?"#fff":"#1A1A1A",border:"none",borderRadius:8,padding:"7px 10px",cursor:"pointer",fontSize:12,fontWeight:700,whiteSpace:"nowrap"}}>{opt.sold_out?"Esgotado":"Disponível"}</button>
               <button onClick={()=>upd(groups.map(x=>x.id===g.id?{...x,options:x.options.filter((_,i)=>i!==oi)}:x))} style={{background:"#FEE2E2",border:"none",borderRadius:8,padding:"7px 10px",cursor:"pointer",color:"#991B1B"}}>✕</button>
             </div>
           ))}
-          <button onClick={()=>upd(groups.map(x=>x.id===g.id?{...x,options:[...x.options,{name:"Nova opção",price:0}]}:x))} style={{background:"#fff",border:"2px dashed #D4C5B0",borderRadius:8,padding:"7px 14px",cursor:"pointer",fontSize:13,color:"#9B8B7A",width:"100%"}}>+ Adicionar opção</button>
+          <button onClick={()=>upd(groups.map(x=>x.id===g.id?{...x,options:[...x.options,{name:"Nova opção",price:0}]}:x))} style={{background:"#fff",border:"1px dashed #C9CDD3",borderRadius:8,padding:"7px 14px",cursor:"pointer",fontSize:13,color:"#6B7280",width:"100%"}}>+ Adicionar opção</button>
         </div>
       ))}
       <button onClick={()=>upd([...groups,{id:Date.now(),title:"Novo Complemento",options:[],max:1}])} style={{background:"var(--brand)",color:"#fff",border:"none",borderRadius:10,padding:"10px 20px",cursor:"pointer",fontSize:13,fontWeight:700,width:"100%"}}>+ Novo grupo de complementos</button>
@@ -1169,34 +1365,34 @@ function ComplementEditor({value,onChange}){
   );
 }
 
-const P_FORM_IS={width:"100%",border:"2px solid #E5DDD5",borderRadius:10,padding:"10px 14px",outline:"none",fontSize:14,marginBottom:12};
+const P_FORM_IS={width:"100%",border:"1px solid #D5D8DE",borderRadius:10,padding:"10px 14px",outline:"none",fontSize:14,marginBottom:12};
 
 function PForm({data,setData,onSave,onCancel,title,categories,saving}){
   const catList = [...categories].sort((a,b)=>a.order-b.order);
   return(
-    <div style={{background:"#fff",borderRadius:16,padding:24,marginBottom:20,boxShadow:"0 4px 24px rgba(0,0,0,0.1)"}}>
-      <h3 style={{fontWeight:800,marginBottom:16}}>{title}</h3>
+    <div className="ad-form" style={{padding:24}}>
+      <h3>{title}</h3>
       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}>
-        <div><label style={{fontSize:12,fontWeight:600,color:"#9B8B7A",display:"block",marginBottom:4}}>Nome *</label><input value={data.name} onChange={e=>setData(p=>({...p,name:e.target.value}))} style={P_FORM_IS} /></div>
-        <div><label style={{fontSize:12,fontWeight:600,color:"#9B8B7A",display:"block",marginBottom:4}}>Preço *</label><input value={data.price} onChange={e=>setData(p=>({...p,price:e.target.value}))} style={P_FORM_IS} /></div>
+        <div><label style={{fontSize:12,fontWeight:600,color:"#6B7280",display:"block",marginBottom:4}}>Nome *</label><input value={data.name} onChange={e=>setData(p=>({...p,name:e.target.value}))} style={P_FORM_IS} /></div>
+        <div><label style={{fontSize:12,fontWeight:600,color:"#6B7280",display:"block",marginBottom:4}}>Preço *</label><input value={data.price} onChange={e=>setData(p=>({...p,price:e.target.value}))} style={P_FORM_IS} /></div>
       </div>
-      <label style={{fontSize:12,fontWeight:600,color:"#9B8B7A",display:"block",marginBottom:4}}>Categoria</label>
+      <label style={{fontSize:12,fontWeight:600,color:"#6B7280",display:"block",marginBottom:4}}>Categoria</label>
       <select value={data.category||catList[0]?.name||""} onChange={e=>setData(p=>({...p,category:e.target.value}))} style={P_FORM_IS}>
         {catList.map(c=><option key={c.id} value={c.name}>{c.name}</option>)}
       </select>
-      <label style={{fontSize:12,fontWeight:600,color:"#9B8B7A",display:"block",marginBottom:4}}>Tag</label>
+      <label style={{fontSize:12,fontWeight:600,color:"#6B7280",display:"block",marginBottom:4}}>Tag</label>
       <select value={data.tag||""} onChange={e=>setData(p=>({...p,tag:e.target.value||null}))} style={P_FORM_IS}>
         <option value="">Sem tag</option><option value="bestseller">Mais Vendido</option><option value="new">Novo</option><option value="promo">Promoção</option>
       </select>
-      <label style={{fontSize:12,fontWeight:600,color:"#9B8B7A",display:"block",marginBottom:4}}>Descrição</label>
+      <label style={{fontSize:12,fontWeight:600,color:"#6B7280",display:"block",marginBottom:4}}>Descrição</label>
       <textarea value={data.description} onChange={e=>setData(p=>({...p,description:e.target.value}))} style={{...P_FORM_IS,height:70,resize:"none"}} />
-      <label style={{fontSize:12,fontWeight:600,color:"#9B8B7A",display:"block",marginBottom:8}}>Foto do produto</label>
+      <label style={{fontSize:12,fontWeight:600,color:"#6B7280",display:"block",marginBottom:8}}>Foto do produto</label>
       <ImageUpload value={data.image} onChange={img=>setData(p=>({...p,image:img}))} style={{marginBottom:16}} />
-      <label style={{fontSize:12,fontWeight:600,color:"#9B8B7A",display:"block",marginBottom:8}}>Complementos</label>
+      <label style={{fontSize:12,fontWeight:600,color:"#6B7280",display:"block",marginBottom:8}}>Complementos</label>
       <ComplementEditor value={data.complements||"[]"} onChange={val=>setData(p=>({...p,complements:val}))} />
       <div style={{display:"flex",gap:10,marginTop:16}}>
-        <button onClick={onSave} disabled={saving} style={{background:"var(--brand)",color:"#fff",border:"none",borderRadius:10,padding:"10px 20px",fontWeight:700,cursor:"pointer",flex:1}}>{saving?"Salvando...":"Salvar"}</button>
-        <button onClick={onCancel} style={{background:"var(--bg)",border:"none",borderRadius:10,padding:"10px 20px",fontWeight:700,cursor:"pointer"}}>Cancelar</button>
+        <button onClick={onSave} disabled={saving} className="ad-btn" style={{flex:1}}>{saving?"Salvando...":"Salvar"}</button>
+        <button onClick={onCancel} className="ad-btn ghost">Cancelar</button>
       </div>
     </div>
   );
@@ -1336,8 +1532,10 @@ function AdminArea({ products, setProducts, store, setStore, categories, setCate
     document.head.appendChild(link);
   },[]);
 
-  const [section,setSection]=useState("products");
-  const [sidebarOpen,setSidebarOpen]=useState(true);
+  const [section,setSection]=useState("home");
+  const [sidebarOpen,setSidebarOpen]=useState(false);
+  const [pq,setPq]=useState("");
+  const [pcat,setPcat]=useState("");
   const [notif,setNotif]=useState(null);
   const [editingProduct,setEditingProduct]=useState(null);
   const [showAdd,setShowAdd]=useState(false);
@@ -1365,7 +1563,7 @@ function AdminArea({ products, setProducts, store, setStore, categories, setCate
   }
 
   useEffect(()=>{
-    if(section==="orders"&&!ordersLoaded){
+    if((section==="orders"||section==="home")&&!ordersLoaded){
       loadOrders();
     }
   },[section]);
@@ -1645,149 +1843,234 @@ function AdminArea({ products, setProducts, store, setStore, categories, setCate
     }catch(e){console.error(e);notify("Erro ao reordenar. Veja o console (F12).","error");}
   }
 
-  const IS={width:"100%",border:"2px solid #E5DDD5",borderRadius:10,padding:"10px 14px",outline:"none",fontSize:14,marginBottom:12};
-  const MENU=[{id:"products",icon:"🍔",label:"Produtos"},{id:"categories",icon:"📂",label:"Categorias"},{id:"coupons",icon:"🎟️",label:"Cupons"},{id:"delivery",icon:"🛵",label:"Entrega"},{id:"store",icon:"🏪",label:"Minha Loja"},{id:"orders",icon:"📱",label:"Pedidos"}];
+  const IS={width:"100%",padding:"10px 14px",outline:"none",fontSize:14,marginBottom:12};
+  const MENU=[
+    {id:"home",icon:"home",label:"Início",sub:"Resumo da sua loja hoje"},
+    {id:"orders",icon:"receipt",label:"Pedidos",sub:"Acompanhe e avance cada pedido"},
+    {id:"products",icon:"box",label:"Produtos",sub:"Itens, preços e disponibilidade"},
+    {id:"categories",icon:"list",label:"Categorias",sub:"Organize as seções do cardápio"},
+    {id:"coupons",icon:"ticket",label:"Cupons",sub:"Descontos para os seus clientes"},
+    {id:"delivery",icon:"truck",label:"Entrega",sub:"Endereço, raio e taxas por distância"},
+    {id:"store",icon:"store",label:"Minha loja",sub:"Dados, horários e aparência"},
+  ];
+  const cur=MENU.find(m=>m.id===section)||MENU[0];
+  const accent=/^#[0-9a-f]{3,8}$/i.test(store.title_color||"")?store.title_color:"#8B1A1A";
+  const storeUrl=typeof window!=="undefined"?`${window.location.origin}/loja/${store.slug}`:`/loja/${store.slug}`;
+  const isImgLogo=typeof store.logo==="string"&&(store.logo.startsWith("data:")||store.logo.startsWith("http"));
+  const brl=v=>"R$ "+Number(v||0).toFixed(2).replace(".",",");
+  function go(id){ setSection(id); setSidebarOpen(false); }
+  async function copyLink(){
+    try{ await navigator.clipboard.writeText(storeUrl); notify("Link do cardápio copiado!"); }
+    catch{ notify("Não foi possível copiar. Selecione o link e copie manualmente.","error"); }
+  }
+  const statusTone=s=>s==="delivered"?"ok":s==="received"?"warn":"info";
+
+  const now=new Date();
+  const isToday=d=>{const x=new Date(d);return x.getFullYear()===now.getFullYear()&&x.getMonth()===now.getMonth()&&x.getDate()===now.getDate();};
+  const todayOrders=orders.filter(o=>o.created_at&&isToday(o.created_at));
+  const todaySales=todayOrders.reduce((s,o)=>s+Number(o.total||0),0);
+  const openOrders=orders.filter(o=>o.status!=="delivered").length;
+  const activeCount=products.filter(p=>p.active).length;
+  const soldOutCount=products.filter(p=>p.sold_out).length;
+  const activeCoupons=coupons.filter(c=>c.active&&new Date(c.expires_at)>now).length;
+  const setup=[
+    {ok:!!store.whatsapp_number,label:"WhatsApp para receber pedidos",to:"store"},
+    {ok:!!store.logo&&store.logo!=="🍽️",label:"Logo da loja",to:"store"},
+    {ok:!!store.banner,label:"Banner do cardápio",to:"store"},
+    {ok:store.store_lat!=null&&store.store_lng!=null,label:"Localização da loja",to:"delivery"},
+    {ok:deliveryZones.length>0,label:"Taxas de entrega por distância",to:"delivery"},
+    {ok:products.length>0,label:"Produtos cadastrados",to:"products"},
+  ];
+  const setupDone=setup.filter(s=>s.ok).length;
+
+  const sortedCats=[...categories].sort((a,b)=>a.order-b.order);
+  const pFilter=p=>(!pq||(p.name||"").toLowerCase().includes(pq.trim().toLowerCase()))&&(!pcat||p.category===pcat);
+  const uncategorized=products.filter(p=>!categories.some(c=>c.name===p.category));
+  const renderRow=(p,idx,list,canMove)=>(
+    <div key={p.id} className={`ad-prow${p.active?"":" off"}`}>
+      <img className="ad-prow-img" src={p.image} alt="" />
+      <div className="ad-prow-txt">
+        <b>{p.name}</b>
+        {p.description&&<p>{p.description}</p>}
+        {(p.tag||!p.active||p.sold_out)&&(
+          <div className="ad-prow-tags">
+            {p.tag&&<span className="ad-pill info">{TAG_LABELS[p.tag]}</span>}
+            {!p.active&&<span className="ad-pill">Oculto</span>}
+            {p.sold_out&&<span className="ad-pill dark">Esgotado</span>}
+          </div>
+        )}
+      </div>
+      <div className="ad-prow-price">{brl(p.price)}</div>
+      <div className="ad-prow-sw">
+        <label><button type="button" role="switch" aria-checked={!!p.active} className={`ad-tg${p.active?" on":""}`} onClick={()=>toggleProduct(p.id,p.active)} />No cardápio</label>
+        <label><button type="button" role="switch" aria-checked={!!p.sold_out} className={`ad-tg warn${p.sold_out?" on":""}`} onClick={()=>toggleSoldOut(p.id,p.sold_out)} />Esgotado</label>
+      </div>
+      <div className="ad-prow-act">
+        {canMove&&<button className="ad-ib" title="Subir" aria-label="Subir" disabled={idx<=0} onClick={()=>moveProductUp(p.id)}><Ico n="up" s={16} /></button>}
+        {canMove&&<button className="ad-ib" title="Descer" aria-label="Descer" disabled={idx>=list.length-1} onClick={()=>moveProductDown(p.id)}><Ico n="down" s={16} /></button>}
+        <button className="ad-ib" title="Editar" aria-label="Editar" onClick={()=>setEditingProduct({...p,complements:p.complements||"[]"})}><Ico n="edit" s={16} /></button>
+        <button className="ad-ib danger" title="Excluir" aria-label="Excluir" onClick={()=>deleteProduct(p.id)}><Ico n="trash" s={16} /></button>
+      </div>
+    </div>
+  );
+  const navBtn=item=>(
+    <button key={item.id} className={section===item.id?"on":""} onClick={()=>go(item.id)}>
+      <Ico n={item.icon} />{item.label}
+    </button>
+  );
 
   return(
-    <div style={{display:"flex",height:"100vh",width:"100%",background:"#F5F0EB",overflow:"hidden"}}>
+    <div className="ad" style={{"--ad-accent":accent}}>
       <style>{globalStyles}</style>
-      {notif&&<div style={{position:"fixed",top:20,right:20,zIndex:9999,background:notif.type==="success"?"#2ECC71":"#EF4444",color:"#fff",padding:"12px 20px",borderRadius:12,fontWeight:600,boxShadow:"0 4px 20px rgba(0,0,0,0.2)"}}>{notif.msg}</div>}
-      <div style={{width:sidebarOpen?220:60,background:"#1A0A0A",display:"flex",flexDirection:"column",transition:"width 0.3s",overflow:"hidden",flexShrink:0}}>
-        <div style={{padding:"18px 14px",borderBottom:"1px solid rgba(255,255,255,0.1)",display:"flex",alignItems:"center",gap:10}}>
-          <div style={{width:34,height:34,background:"#8B1A1A",borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",fontSize:18,flexShrink:0}}>🍗</div>
-          {sidebarOpen&&<span className="st" style={{color:"#fff",fontSize:16,whiteSpace:"nowrap"}}>Admin</span>}
-          <button onClick={()=>setSidebarOpen(!sidebarOpen)} style={{marginLeft:"auto",background:"transparent",border:"none",color:"#fff",cursor:"pointer",fontSize:16,flexShrink:0}}>{sidebarOpen?"◁":"▷"}</button>
+      <style>{adminStyles}</style>
+      {notif&&<div className={`ad-toast${notif.type==="error"?" error":""}`} role="status"><i><Ico n={notif.type==="error"?"x":"check"} s={12} w={3} /></i>{notif.msg}</div>}
+      <div className={`ad-veil${sidebarOpen?" open":""}`} onClick={()=>setSidebarOpen(false)} />
+      <aside className={`ad-side${sidebarOpen?" open":""}`}>
+        <div className="ad-brand">
+          <div className={`ad-brand-logo${store.logo_shape==="circle"?" c":""}`}>{isImgLogo?<img src={store.logo} alt="" />:(store.logo||"🍽️")}</div>
+          <div className="ad-brand-txt"><b>{store.name||"Minha loja"}</b><small>Painel do restaurante</small></div>
         </div>
-        <nav style={{flex:1,padding:"10px 6px"}}>
-          {MENU.map(item=>(
-            <button key={item.id} onClick={()=>setSection(item.id)} style={{display:"flex",alignItems:"center",gap:10,width:"100%",padding:"11px 10px",borderRadius:10,border:"none",cursor:"pointer",background:section===item.id?"#8B1A1A":"transparent",color:section===item.id?"#fff":"rgba(255,255,255,0.6)",fontWeight:section===item.id?700:400,marginBottom:3,textAlign:"left"}}>
-              <span style={{fontSize:18,flexShrink:0}}>{item.icon}</span>
-              {sidebarOpen&&<span style={{fontSize:13,whiteSpace:"nowrap"}}>{item.label}</span>}
-            </button>
-          ))}
+        <nav className="ad-nav">
+          <div className="ad-nav-lbl">Gestão</div>
+          {MENU.slice(0,2).map(navBtn)}
+          <div className="ad-nav-lbl">Cardápio</div>
+          {MENU.slice(2,5).map(navBtn)}
+          <div className="ad-nav-lbl">Configurações</div>
+          {MENU.slice(5).map(navBtn)}
         </nav>
-        <div style={{padding:"12px 6px",borderTop:"1px solid rgba(255,255,255,0.1)"}}>
-          <button onClick={toggleStore} style={{display:"flex",alignItems:"center",gap:10,width:"100%",padding:"11px 10px",borderRadius:10,border:"none",cursor:"pointer",background:store.is_open?"rgba(46,204,113,0.2)":"rgba(239,68,68,0.2)",color:store.is_open?"#2ECC71":"#EF4444",fontWeight:700,marginBottom:4}}>
-            <span style={{fontSize:18,flexShrink:0}}>{store.is_open?"🟢":"🔴"}</span>
-            {sidebarOpen&&<span style={{fontSize:13}}>{store.is_open?"Loja Aberta":"Loja Fechada"}</span>}
+        <div className="ad-side-foot">
+          <button className="ad-open" onClick={toggleStore}>
+            <div><span>{store.is_open?"Loja aberta":"Loja fechada"}</span><small>{store.is_open?"Recebendo pedidos":"Clientes não conseguem pedir"}</small></div>
+            <span className={`ad-tg${store.is_open?" on":""}`} />
           </button>
-          {onLogout&&(
-            <button onClick={onLogout} style={{display:"flex",alignItems:"center",gap:10,width:"100%",padding:"11px 10px",borderRadius:10,border:"none",cursor:"pointer",background:"transparent",color:"rgba(255,255,255,0.5)",fontWeight:600}}>
-              <span style={{fontSize:18,flexShrink:0}}>🚪</span>
-              {sidebarOpen&&<span style={{fontSize:13}}>Sair</span>}
-            </button>
-          )}
+          {onLogout&&<button className="ad-out" onClick={onLogout}><Ico n="logout" />Sair</button>}
         </div>
-      </div>
-      <div style={{flex:1,overflow:"auto"}}>
-        <div style={{background:"#fff",padding:"16px 24px",borderBottom:"1px solid #E5DDD5",display:"flex",alignItems:"center",justifyContent:"space-between",position:"sticky",top:0,zIndex:100}}>
-          <h2 style={{fontWeight:800,fontSize:18}}>{MENU.find(m=>m.id===section)?.icon} {MENU.find(m=>m.id===section)?.label}</h2>
-          <div style={{background:store.is_open?"#2ECC71":"#EF4444",color:"#fff",padding:"5px 14px",borderRadius:20,fontSize:12,fontWeight:700}}>{store.is_open?"● Aberta":"● Fechada"}</div>
-        </div>
-        <div style={{padding:24}}>
+      </aside>
+      <main className="ad-main">
+        <header className="ad-head">
+          <button className="ad-ib ad-burger" onClick={()=>setSidebarOpen(true)} aria-label="Abrir menu"><Ico n="menu" /></button>
+          <div><h1>{cur.label}</h1><p>{cur.sub}</p></div>
+          <div className="ad-head-act">
+            <span className={`ad-pill ${store.is_open?"ok":"off"}`}><i />{store.is_open?"Aberta":"Fechada"}</span>
+            <a className="ad-btn ghost sm ad-hide-sm" href={storeUrl} target="_blank" rel="noreferrer"><Ico n="ext" s={15} />Ver cardápio</a>
+          </div>
+        </header>
+        <div className="ad-body">
         <SectionErrorBoundary key={section}>
+
+          {section==="home"&&(
+            <div>
+              <div className="ad-hello">
+                <div>
+                  <h2>Olá! Este é o painel da {store.name||"sua loja"}</h2>
+                  <p>{store.is_open?"Sua loja está aberta e recebendo pedidos.":"Sua loja está fechada agora. Abra pelo menu quando for atender."}</p>
+                </div>
+                <div className="ad-hello-url">
+                  <span>{storeUrl.replace(/^https?:\/\//,"")}</span>
+                  <button className="ad-btn ghost sm" onClick={copyLink}><Ico n="copy" s={15} />Copiar</button>
+                  <a className="ad-btn sm" href={storeUrl} target="_blank" rel="noreferrer"><Ico n="ext" s={15} />Abrir</a>
+                </div>
+              </div>
+              <div className="ad-stats">
+                {[
+                  {l:"Pedidos hoje",v:todayOrders.length,s:openOrders>0?`${openOrders} em andamento`:"Nenhum em andamento",i:"receipt"},
+                  {l:"Vendas hoje",v:brl(todaySales),s:todayOrders.length?`Ticket médio ${brl(todaySales/todayOrders.length)}`:"Nenhuma venda ainda hoje",i:"cash"},
+                  {l:"Produtos no cardápio",v:activeCount,s:soldOutCount?`${soldOutCount} esgotado${soldOutCount>1?"s":""}`:`${products.length} cadastrados`,i:"box"},
+                  {l:"Cupons ativos",v:activeCoupons,s:`${coupons.length} criado${coupons.length===1?"":"s"} no total`,i:"ticket"},
+                ].map(x=>(
+                  <div key={x.l} className="ad-stat">
+                    <div className="ad-stat-top">{x.l}<span className="ad-stat-ico"><Ico n={x.i} s={17} /></span></div>
+                    <b>{x.v}</b><small>{x.s}</small>
+                  </div>
+                ))}
+              </div>
+              <div className="ad-cols">
+                <div className="ad-card">
+                  <div className="ad-card-h"><h3>Últimos pedidos</h3><button className="ad-link" onClick={()=>go("orders")}>Ver todos</button></div>
+                  {!ordersLoaded&&<div className="ad-empty">Carregando pedidos...</div>}
+                  {ordersLoaded&&orders.length===0&&<div className="ad-empty"><Ico n="receipt" s={34} w={1.5} /><p>Nenhum pedido ainda. Assim que um cliente pedir, ele aparece aqui.</p></div>}
+                  {orders.slice(0,6).map(o=>{
+                    const d=o.created_at?new Date(o.created_at):null;
+                    return (
+                      <div key={o.id} className="ad-orow">
+                        <div className="ad-ava">{(o.customer_name||"?").trim().charAt(0).toUpperCase()}</div>
+                        <div className="ad-orow-txt">
+                          <b>{o.customer_name||"Cliente"}</b>
+                          <small>{d?`${isToday(d)?"Hoje":d.toLocaleDateString("pt-BR")} às ${d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})} · `:""}{o.order_type==="delivery"?"Entrega":"Retirada"}</small>
+                        </div>
+                        <span className={`ad-pill ${statusTone(o.status)}`}>{STATUS_LABELS[o.status]||o.status}</span>
+                        <span className="ad-orow-v">{brl(o.total)}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+                <div className="ad-card">
+                  <div className="ad-card-h"><h3>Deixe sua loja completa</h3><span className="ad-count">{setupDone} de {setup.length}</span></div>
+                  <div className="ad-prog"><div style={{width:`${Math.round(setupDone/setup.length*100)}%`}} /></div>
+                  {setup.map(s=>(
+                    <button key={s.label} className={`ad-check${s.ok?" done":""}`} onClick={()=>go(s.to)}>
+                      <i>{s.ok&&<Ico n="check" s={12} w={3} />}</i><span>{s.label}</span>{!s.ok&&<em>Configurar</em>}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
 
           {section==="products"&&(
             <div>
-              <div style={{display:"flex",justifyContent:"space-between",marginBottom:20}}>
-                <p style={{color:"#9B8B7A",fontSize:14}}>{products.length} produtos</p>
-                <button onClick={()=>setShowAdd(true)} style={{background:"#8B1A1A",color:"#fff",border:"none",borderRadius:12,padding:"10px 20px",fontWeight:700,cursor:"pointer"}}>+ Novo Produto</button>
+              <div className="ad-tools">
+                <div className="ad-search"><Ico n="search" s={16} /><input value={pq} onChange={e=>setPq(e.target.value)} placeholder="Buscar produto" /></div>
+                <select value={pcat} onChange={e=>setPcat(e.target.value)}>
+                  <option value="">Todas as categorias</option>
+                  {sortedCats.map(c=><option key={c.id} value={c.name}>{c.name}</option>)}
+                </select>
+                <span className="ad-count">{products.length} produtos · {activeCount} no cardápio</span>
+                <button className="ad-btn" style={{marginLeft:"auto"}} onClick={()=>{setEditingProduct(null);setShowAdd(true);}}><Ico n="plus" s={16} w={2.2} />Novo produto</button>
               </div>
-              {showAdd&&<PForm data={newP} setData={setNewP} onSave={saveNewProduct} onCancel={()=>setShowAdd(false)} title="Novo Produto" categories={categories} saving={saving} />}
-              {editingProduct&&(
-                <div style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.5)",zIndex:500,display:"flex",alignItems:"center",justifyContent:"center",padding:24,overflowY:"auto"}} onClick={()=>setEditingProduct(null)}>
-                  <div style={{background:"#fff",borderRadius:20,padding:28,width:"100%",maxWidth:560,maxHeight:"90vh",overflow:"auto"}} onClick={e=>e.stopPropagation()}>
-                    <PForm data={editingProduct} setData={setEditingProduct} onSave={saveEditProduct} onCancel={()=>setEditingProduct(null)} title="Editar Produto" categories={categories} saving={saving} />
+              {(showAdd||editingProduct)&&(
+                <div className="ad-modal" onClick={()=>{setShowAdd(false);setEditingProduct(null);}}>
+                  <div className="ad-dialog" onClick={e=>e.stopPropagation()}>
+                    {editingProduct
+                      ? <PForm data={editingProduct} setData={setEditingProduct} onSave={saveEditProduct} onCancel={()=>setEditingProduct(null)} title="Editar produto" categories={categories} saving={saving} />
+                      : <PForm data={newP} setData={setNewP} onSave={saveNewProduct} onCancel={()=>setShowAdd(false)} title="Novo produto" categories={categories} saving={saving} />}
                   </div>
                 </div>
               )}
-              {[...categories].sort((a,b)=>a.order-b.order).map(cat=>{
-                const catProducts=[...products].filter(p=>p.category===cat.name).sort((a,b)=>(a.position||0)-(b.position||0));
-                if(catProducts.length===0)return null;
+              {products.length===0&&<div className="ad-card ad-empty"><Ico n="box" s={34} w={1.5} /><p>Você ainda não tem produtos. Clique em Novo produto para começar.</p></div>}
+              {sortedCats.map(cat=>{
+                const list=[...products].filter(p=>p.category===cat.name).sort((a,b)=>(a.position||0)-(b.position||0));
+                const shown=list.filter(pFilter);
+                if(shown.length===0)return null;
                 return (
-                  <div key={cat.id} style={{marginBottom:28}}>
-                    <h3 style={{fontWeight:800,fontSize:16,color:"#8B1A1A",marginBottom:12,paddingBottom:6,borderBottom:"2px solid #E5DDD5"}}>{cat.name}</h3>
-                    <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill, minmax(260px, 1fr))",gap:14}}>
-                      {catProducts.map((p,idx)=>(
-                        <div key={p.id} style={{background:"#fff",borderRadius:16,overflow:"hidden",boxShadow:"0 2px 12px rgba(0,0,0,0.06)",opacity:p.active?1:0.55}}>
-                          <div style={{position:"relative",height:150}}>
-                            <img src={p.image} alt={p.name} style={{width:"100%",height:"100%",objectFit:"cover"}} />
-                            {p.tag&&<div style={{position:"absolute",top:8,left:8}}><Badge tag={p.tag} /></div>}
-                            <div style={{position:"absolute",top:8,right:8,display:"flex",flexDirection:"column",gap:4,alignItems:"flex-end"}}>
-                              <div style={{background:p.active?"#2ECC71":"#EF4444",color:"#fff",padding:"3px 10px",borderRadius:20,fontSize:11,fontWeight:700}}>{p.active?"Ativo":"Oculto"}</div>
-                              {p.sold_out&&<div style={{background:"#1A1A1A",color:"#fff",padding:"3px 10px",borderRadius:20,fontSize:11,fontWeight:700}}>Esgotado</div>}
-                            </div>
-                          </div>
-                          <div style={{padding:14}}>
-                            <h4 style={{fontWeight:700,marginBottom:2,fontSize:14}}>{p.name}</h4>
-                            <p style={{fontSize:12,color:"#9B8B7A",marginBottom:8}}>{p.category}</p>
-                            <p className="st" style={{fontSize:16,color:"#8B1A1A",marginBottom:12}}>R$ {Number(p.price).toFixed(2)}</p>
-                            <div style={{display:"flex",gap:8,marginBottom:8}}>
-                              <button onClick={()=>moveProductUp(p.id)} disabled={idx===0} style={{flex:1,background:"#F5F0EB",border:"none",borderRadius:8,padding:7,fontSize:12,fontWeight:700,cursor:idx===0?"default":"pointer",opacity:idx===0?0.4:1}}>↑ Subir</button>
-                              <button onClick={()=>moveProductDown(p.id)} disabled={idx===catProducts.length-1} style={{flex:1,background:"#F5F0EB",border:"none",borderRadius:8,padding:7,fontSize:12,fontWeight:700,cursor:idx===catProducts.length-1?"default":"pointer",opacity:idx===catProducts.length-1?0.4:1}}>↓ Descer</button>
-                            </div>
-                            <div style={{display:"flex",gap:8,marginBottom:8}}>
-                              <button onClick={()=>toggleSoldOut(p.id,p.sold_out)} style={{flex:1,background:p.sold_out?"#1A1A1A":"#F5F0EB",color:p.sold_out?"#fff":"#1A1A1A",border:"none",borderRadius:8,padding:7,fontSize:12,fontWeight:700,cursor:"pointer"}}>{p.sold_out?"Marcar disponível":"Marcar esgotado"}</button>
-                            </div>
-                            <div style={{display:"flex",gap:8}}>
-                              <button onClick={()=>setEditingProduct({...p,complements:p.complements||"[]"})} style={{flex:1,background:"#EFF6FF",border:"none",borderRadius:8,padding:7,fontSize:12,fontWeight:700,cursor:"pointer",color:"#1D4ED8"}}>✏️ Editar</button>
-                              <button onClick={()=>toggleProduct(p.id,p.active)} style={{flex:1,background:p.active?"#FEE2E2":"#D1FAE5",border:"none",borderRadius:8,padding:7,fontSize:12,fontWeight:700,cursor:"pointer",color:p.active?"#991B1B":"#065F46"}}>{p.active?"Ocultar":"Ativar"}</button>
-                              <button onClick={()=>deleteProduct(p.id)} style={{background:"#F5F0EB",border:"none",borderRadius:8,padding:"7px 10px",cursor:"pointer"}}>🗑️</button>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
+                  <div key={cat.id} className="ad-sec">
+                    <div className="ad-sec-h"><h3>{cat.name}</h3><span>{list.length} {list.length===1?"item":"itens"}</span></div>
+                    <div className="ad-list">{shown.map(p=>renderRow(p,list.indexOf(p),list,!pq.trim()))}</div>
                   </div>
                 );
               })}
-              {products.filter(p=>!categories.some(c=>c.name===p.category)).length>0&&(
-                <div style={{marginBottom:28}}>
-                  <h3 style={{fontWeight:800,fontSize:16,color:"#9B8B7A",marginBottom:12,paddingBottom:6,borderBottom:"2px solid #E5DDD5"}}>Sem categoria</h3>
-                  <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill, minmax(260px, 1fr))",gap:14}}>
-                    {products.filter(p=>!categories.some(c=>c.name===p.category)).map(p=>(
-                      <div key={p.id} style={{background:"#fff",borderRadius:16,overflow:"hidden",boxShadow:"0 2px 12px rgba(0,0,0,0.06)",opacity:p.active?1:0.55}}>
-                        <div style={{position:"relative",height:150}}>
-                          <img src={p.image} alt={p.name} style={{width:"100%",height:"100%",objectFit:"cover"}} />
-                          {p.tag&&<div style={{position:"absolute",top:8,left:8}}><Badge tag={p.tag} /></div>}
-                          <div style={{position:"absolute",top:8,right:8,display:"flex",flexDirection:"column",gap:4,alignItems:"flex-end"}}>
-                            <div style={{background:p.active?"#2ECC71":"#EF4444",color:"#fff",padding:"3px 10px",borderRadius:20,fontSize:11,fontWeight:700}}>{p.active?"Ativo":"Oculto"}</div>
-                            {p.sold_out&&<div style={{background:"#1A1A1A",color:"#fff",padding:"3px 10px",borderRadius:20,fontSize:11,fontWeight:700}}>Esgotado</div>}
-                          </div>
-                        </div>
-                        <div style={{padding:14}}>
-                          <h4 style={{fontWeight:700,marginBottom:2,fontSize:14}}>{p.name}</h4>
-                          <p style={{fontSize:12,color:"#9B8B7A",marginBottom:8}}>{p.category}</p>
-                          <p className="st" style={{fontSize:16,color:"#8B1A1A",marginBottom:12}}>R$ {Number(p.price).toFixed(2)}</p>
-                          <div style={{display:"flex",gap:8,marginBottom:8}}>
-                            <button onClick={()=>toggleSoldOut(p.id,p.sold_out)} style={{flex:1,background:p.sold_out?"#1A1A1A":"#F5F0EB",color:p.sold_out?"#fff":"#1A1A1A",border:"none",borderRadius:8,padding:7,fontSize:12,fontWeight:700,cursor:"pointer"}}>{p.sold_out?"Marcar disponível":"Marcar esgotado"}</button>
-                          </div>
-                          <div style={{display:"flex",gap:8}}>
-                            <button onClick={()=>setEditingProduct({...p,complements:p.complements||"[]"})} style={{flex:1,background:"#EFF6FF",border:"none",borderRadius:8,padding:7,fontSize:12,fontWeight:700,cursor:"pointer",color:"#1D4ED8"}}>✏️ Editar</button>
-                            <button onClick={()=>toggleProduct(p.id,p.active)} style={{flex:1,background:p.active?"#FEE2E2":"#D1FAE5",border:"none",borderRadius:8,padding:7,fontSize:12,fontWeight:700,cursor:"pointer",color:p.active?"#991B1B":"#065F46"}}>{p.active?"Ocultar":"Ativar"}</button>
-                            <button onClick={()=>deleteProduct(p.id)} style={{background:"#F5F0EB",border:"none",borderRadius:8,padding:"7px 10px",cursor:"pointer"}}>🗑️</button>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+              {!pcat&&uncategorized.filter(pFilter).length>0&&(
+                <div className="ad-sec">
+                  <div className="ad-sec-h"><h3>Sem categoria</h3><span>Edite o produto para escolher uma categoria</span></div>
+                  <div className="ad-list">{uncategorized.filter(pFilter).map(p=>renderRow(p,0,[],false))}</div>
                 </div>
               )}
+              {(pq||pcat)&&products.length>0&&products.filter(pFilter).length===0&&<div className="ad-card ad-empty">Nenhum produto encontrado com esse filtro.</div>}
             </div>
           )}
 
           {section==="categories"&&(
-            <div style={{maxWidth:500}}>
-              <div style={{background:"#fff",borderRadius:16,padding:24,marginBottom:20,boxShadow:"0 2px 12px rgba(0,0,0,0.06)"}}>
-                <h3 style={{fontWeight:800,marginBottom:16}}>Adicionar Categoria</h3>
+            <div style={{maxWidth:640}}>
+              <div className="ad-card" style={{marginBottom:16}}>
+                <h3 style={{marginBottom:16}}>Adicionar Categoria</h3>
                 <div style={{display:"flex",gap:10}}>
-                  <input value={newCatName} onChange={e=>setNewCatName(e.target.value)} placeholder="Ex: 🍕 Pizzas" style={{flex:1,border:"2px solid #E5DDD5",borderRadius:10,padding:"10px 14px",outline:"none",fontSize:14}} onKeyDown={e=>e.key==="Enter"&&addCategory()} onFocus={e=>e.target.style.borderColor="#8B1A1A"} onBlur={e=>e.target.style.borderColor="#E5DDD5"} />
-                  <button onClick={addCategory} style={{background:"#8B1A1A",color:"#fff",border:"none",borderRadius:10,padding:"10px 20px",fontWeight:700,cursor:"pointer"}}>Adicionar</button>
+                  <input value={newCatName} onChange={e=>setNewCatName(e.target.value)} placeholder="Ex: 🍕 Pizzas" style={{flex:1,border:"1px solid var(--ad-line)",borderRadius:10,padding:"10px 14px",outline:"none",fontSize:14}} onKeyDown={e=>e.key==="Enter"&&addCategory()} onFocus={e=>e.target.style.borderColor="var(--ad-accent)"} onBlur={e=>e.target.style.borderColor="var(--ad-line)"} />
+                  <button onClick={addCategory} style={{background:"var(--ad-accent)",color:"#fff",border:"none",borderRadius:10,padding:"10px 20px",fontWeight:700,cursor:"pointer"}}>Adicionar</button>
                 </div>
-                <p style={{fontSize:12,color:"#9B8B7A",marginTop:8}}>Dica: use emojis no nome. Ex: 🍕 Pizzas, 🌮 Tacos</p>
+                <p style={{fontSize:12,color:"var(--ad-muted)",marginTop:8}}>Dica: use emojis no nome. Ex: 🍕 Pizzas, 🌮 Tacos</p>
               </div>
-              <div style={{background:"#fff",borderRadius:16,padding:24,boxShadow:"0 2px 12px rgba(0,0,0,0.06)"}}>
-                <h3 style={{fontWeight:800,marginBottom:16}}>Categorias ({categories.length})</h3>
+              <div className="ad-card">
+                <h3 style={{marginBottom:16}}>Categorias ({categories.length})</h3>
                 {[...categories].sort((a,b)=>a.order-b.order).map(cat=>(
                   <div key={cat.id} style={{display:"flex",alignItems:"center",gap:10,padding:"12px 0",borderBottom:"1px solid #F5F0EB"}}>
                     {editCat===cat.id?(
@@ -1795,10 +2078,10 @@ function AdminArea({ products, setProducts, store, setStore, categories, setCate
                     ):(
                       <span style={{flex:1,fontWeight:600,fontSize:15}}>{cat.name}</span>
                     )}
-                    <button onClick={()=>setEditCat(cat.id)} style={{background:"#EFF6FF",border:"none",borderRadius:8,padding:"6px 10px",cursor:"pointer",fontSize:13,color:"#1D4ED8",fontWeight:700}}>✏️</button>
-                    <button onClick={()=>moveUp(cat.id)} style={{background:"#F5F0EB",border:"none",borderRadius:8,padding:"6px 10px",cursor:"pointer"}}>↑</button>
-                    <button onClick={()=>moveDown(cat.id)} style={{background:"#F5F0EB",border:"none",borderRadius:8,padding:"6px 10px",cursor:"pointer"}}>↓</button>
-                    <button onClick={()=>deleteCategory(cat.id)} style={{background:"#FEE2E2",border:"none",borderRadius:8,padding:"6px 10px",cursor:"pointer",color:"#991B1B",fontWeight:700}}>✕</button>
+                    <button onClick={()=>setEditCat(cat.id)} style={{background:"#EFF6FF",border:"none",borderRadius:8,padding:"6px 10px",cursor:"pointer",fontSize:13,color:"#1D4ED8",fontWeight:700,display:"inline-flex"}}><Ico n="edit" s={15} /></button>
+                    <button onClick={()=>moveUp(cat.id)} style={{background:"var(--ad-soft)",border:"none",borderRadius:8,padding:"6px 10px",cursor:"pointer",display:"inline-flex"}}><Ico n="up" s={15} /></button>
+                    <button onClick={()=>moveDown(cat.id)} style={{background:"var(--ad-soft)",border:"none",borderRadius:8,padding:"6px 10px",cursor:"pointer",display:"inline-flex"}}><Ico n="down" s={15} /></button>
+                    <button onClick={()=>deleteCategory(cat.id)} style={{background:"#FEE2E2",border:"none",borderRadius:8,padding:"6px 10px",cursor:"pointer",color:"#991B1B",fontWeight:700,display:"inline-flex"}}><Ico n="x" s={15} /></button>
                   </div>
                 ))}
               </div>
@@ -1806,32 +2089,32 @@ function AdminArea({ products, setProducts, store, setStore, categories, setCate
           )}
 
           {section==="coupons"&&(
-            <div style={{maxWidth:600}}>
-              <div style={{background:"#fff",borderRadius:16,padding:24,marginBottom:20,boxShadow:"0 2px 12px rgba(0,0,0,0.06)"}}>
-                <h3 style={{fontWeight:800,marginBottom:8}}>🎟️ Criar cupom</h3>
-                <p style={{fontSize:12,color:"#9B8B7A",marginBottom:16}}>O desconto é aplicado sobre o subtotal dos itens (não sobre a taxa de entrega).</p>
+            <div style={{maxWidth:720}}>
+              <div className="ad-card" style={{marginBottom:16}}>
+                <h3 style={{marginBottom:8}}>Criar cupom</h3>
+                <p style={{fontSize:12,color:"var(--ad-muted)",marginBottom:16}}>O desconto é aplicado sobre o subtotal dos itens (não sobre a taxa de entrega).</p>
                 <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12,marginBottom:12}}>
                   <div>
-                    <label style={{fontSize:12,fontWeight:600,color:"#9B8B7A",display:"block",marginBottom:6}}>Código do cupom</label>
-                    <input value={newCoupon.code} onChange={e=>setNewCoupon(p=>({...p,code:e.target.value.toUpperCase()}))} placeholder="Ex: BEMVINDO10" style={{width:"100%",border:"2px solid #E5DDD5",borderRadius:10,padding:"10px 14px",outline:"none",fontSize:14,textTransform:"uppercase"}} />
+                    <label className="ad-label">Código do cupom</label>
+                    <input value={newCoupon.code} onChange={e=>setNewCoupon(p=>({...p,code:e.target.value.toUpperCase()}))} placeholder="Ex: BEMVINDO10" style={{width:"100%",border:"1px solid var(--ad-line)",borderRadius:10,padding:"10px 14px",outline:"none",fontSize:14,textTransform:"uppercase"}} />
                   </div>
                   <div>
-                    <label style={{fontSize:12,fontWeight:600,color:"#9B8B7A",display:"block",marginBottom:6}}>Desconto (%)</label>
-                    <input type="number" min="1" max="100" value={newCoupon.discount_percent} onChange={e=>setNewCoupon(p=>({...p,discount_percent:e.target.value}))} placeholder="10" style={{width:"100%",border:"2px solid #E5DDD5",borderRadius:10,padding:"10px 14px",outline:"none",fontSize:14}} />
+                    <label className="ad-label">Desconto (%)</label>
+                    <input type="number" min="1" max="100" value={newCoupon.discount_percent} onChange={e=>setNewCoupon(p=>({...p,discount_percent:e.target.value}))} placeholder="10" style={{width:"100%",border:"1px solid var(--ad-line)",borderRadius:10,padding:"10px 14px",outline:"none",fontSize:14}} />
                   </div>
                 </div>
-                <label style={{fontSize:12,fontWeight:600,color:"#9B8B7A",display:"block",marginBottom:6}}>Válido até</label>
-                <input type="datetime-local" value={newCoupon.expires_at} onChange={e=>setNewCoupon(p=>({...p,expires_at:e.target.value}))} style={{width:"100%",border:"2px solid #E5DDD5",borderRadius:10,padding:"10px 14px",outline:"none",fontSize:14,marginBottom:16}} />
-                <button onClick={addCoupon} style={{background:"#8B1A1A",color:"#fff",border:"none",borderRadius:12,padding:"12px 24px",fontWeight:800,fontSize:14,cursor:"pointer"}}>+ Criar cupom</button>
+                <label className="ad-label">Válido até</label>
+                <input type="datetime-local" value={newCoupon.expires_at} onChange={e=>setNewCoupon(p=>({...p,expires_at:e.target.value}))} style={{width:"100%",border:"1px solid var(--ad-line)",borderRadius:10,padding:"10px 14px",outline:"none",fontSize:14,marginBottom:16}} />
+                <button onClick={addCoupon} style={{background:"var(--ad-accent)",color:"#fff",border:"none",borderRadius:12,padding:"12px 24px",fontWeight:800,fontSize:14,cursor:"pointer"}}>+ Criar cupom</button>
               </div>
 
-              <div style={{background:"#fff",borderRadius:16,padding:24,boxShadow:"0 2px 12px rgba(0,0,0,0.06)"}}>
-                <h3 style={{fontWeight:800,marginBottom:16}}>Cupons ({coupons.length})</h3>
-                {coupons.length===0&&<p style={{fontSize:13,color:"#9B8B7A"}}>Nenhum cupom criado ainda.</p>}
+              <div className="ad-card">
+                <h3 style={{marginBottom:16}}>Cupons ({coupons.length})</h3>
+                {coupons.length===0&&<p style={{fontSize:13,color:"var(--ad-muted)"}}>Nenhum cupom criado ainda.</p>}
                 {[...coupons].sort((a,b)=>new Date(b.expires_at)-new Date(a.expires_at)).map(c=>{
                   const expired = new Date(c.expires_at) < new Date();
                   const statusLabel = expired?"Expirado":(c.active?"Ativo":"Desativado");
-                  const statusColor = expired?"#9B8B7A":(c.active?"#2ECC71":"#EF4444");
+                  const statusColor = expired?"var(--ad-muted)":(c.active?"#16A34A":"#EF4444");
                   return (
                     <div key={c.id} style={{display:"flex",alignItems:"center",gap:12,padding:"12px 0",borderBottom:"1px solid #F5F0EB"}}>
                       <div style={{flex:1}}>
@@ -1839,10 +2122,10 @@ function AdminArea({ products, setProducts, store, setStore, categories, setCate
                           <span style={{fontWeight:800,fontSize:15,fontFamily:"monospace"}}>{c.code}</span>
                           <span style={{fontSize:11,fontWeight:700,color:"#fff",background:statusColor,padding:"2px 8px",borderRadius:20}}>{statusLabel}</span>
                         </div>
-                        <p style={{fontSize:12,color:"#9B8B7A",marginTop:4}}>{c.discount_percent}% de desconto • válido até {new Date(c.expires_at).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}</p>
+                        <p style={{fontSize:12,color:"var(--ad-muted)",marginTop:4}}>{c.discount_percent}% de desconto • válido até {new Date(c.expires_at).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}</p>
                       </div>
                       <button onClick={()=>toggleCoupon(c.id,c.active)} disabled={expired} style={{background:c.active?"#FEE2E2":"#D1FAE5",border:"none",borderRadius:8,padding:"7px 12px",fontSize:12,fontWeight:700,cursor:expired?"default":"pointer",color:c.active?"#991B1B":"#065F46",opacity:expired?0.5:1}}>{c.active?"Desativar":"Ativar"}</button>
-                      <button onClick={()=>deleteCoupon(c.id)} style={{background:"#F5F0EB",border:"none",borderRadius:8,padding:"7px 10px",cursor:"pointer"}}>🗑️</button>
+                      <button onClick={()=>deleteCoupon(c.id)} style={{background:"var(--ad-soft)",border:"none",borderRadius:8,padding:"7px 10px",cursor:"pointer",display:"inline-flex"}}><Ico n="trash" s={15} /></button>
                     </div>
                   );
                 })}
@@ -1851,93 +2134,93 @@ function AdminArea({ products, setProducts, store, setStore, categories, setCate
           )}
 
           {section==="delivery"&&(
-            <div style={{maxWidth:600}}>
-              <div style={{background:"#fff",borderRadius:16,padding:24,boxShadow:"0 2px 12px rgba(0,0,0,0.06)",marginBottom:20}}>
-                <h3 style={{fontWeight:800,marginBottom:16}}>📍 Localização da loja</h3>
-                <p style={{fontSize:12,color:"#9B8B7A",marginBottom:12}}>Usada como ponto de partida para calcular a distância até o cliente.</p>
-                <label style={{fontSize:12,fontWeight:600,color:"#9B8B7A",display:"block",marginBottom:6}}>Endereço da loja</label>
+            <div style={{maxWidth:720}}>
+              <div className="ad-card" style={{marginBottom:16}}>
+                <h3 style={{marginBottom:16}}>Localização da loja</h3>
+                <p style={{fontSize:12,color:"var(--ad-muted)",marginBottom:12}}>Usada como ponto de partida para calcular a distância até o cliente.</p>
+                <label className="ad-label">Endereço da loja</label>
                 <div style={{display:"flex",gap:8,marginBottom:10}}>
-                  <input value={store.store_address||""} onChange={e=>setStore(p=>({...p,store_address:e.target.value}))} placeholder="Rua, número, bairro, cidade" style={{flex:1,border:"2px solid #E5DDD5",borderRadius:10,padding:"10px 14px",outline:"none",fontSize:14}} />
-                  <button onClick={locateStore} disabled={geocoding} style={{background:"#8B1A1A",color:"#fff",border:"none",borderRadius:10,padding:"10px 16px",fontWeight:700,fontSize:13,cursor:geocoding?"default":"pointer",whiteSpace:"nowrap",opacity:geocoding?0.7:1}}>{geocoding?"Buscando...":"📍 Localizar"}</button>
+                  <input value={store.store_address||""} onChange={e=>setStore(p=>({...p,store_address:e.target.value}))} placeholder="Rua, número, bairro, cidade" style={{flex:1,border:"1px solid var(--ad-line)",borderRadius:10,padding:"10px 14px",outline:"none",fontSize:14}} />
+                  <button onClick={locateStore} disabled={geocoding} style={{background:"var(--ad-accent)",color:"#fff",border:"none",borderRadius:10,padding:"10px 16px",fontWeight:700,fontSize:13,cursor:geocoding?"default":"pointer",whiteSpace:"nowrap",opacity:geocoding?0.7:1}}>{geocoding?"Buscando...":"Localizar"}</button>
                 </div>
                 {store.store_lat!=null&&store.store_lng!=null?(
-                  <p style={{fontSize:12,color:"#2ECC71",fontWeight:700}}>✓ Localização definida (lat {Number(store.store_lat).toFixed(5)}, lng {Number(store.store_lng).toFixed(5)})</p>
+                  <p style={{fontSize:12,color:"#16A34A",fontWeight:700}}>✓ Localização definida (lat {Number(store.store_lat).toFixed(5)}, lng {Number(store.store_lng).toFixed(5)})</p>
                 ):(
-                  <p style={{fontSize:12,color:"#9B8B7A"}}>Localização ainda não definida — clique em "Localizar" após digitar o endereço.</p>
+                  <p style={{fontSize:12,color:"var(--ad-muted)"}}>Localização ainda não definida — clique em "Localizar" após digitar o endereço.</p>
                 )}
                 <div style={{marginTop:16}}>
-                  <label style={{fontSize:12,fontWeight:600,color:"#9B8B7A",display:"block",marginBottom:6}}>Raio máximo de entrega (km)</label>
+                  <label className="ad-label">Raio máximo de entrega (km)</label>
                   <input type="number" step="0.5" value={store.max_delivery_km??""} onChange={e=>setStore(p=>({...p,max_delivery_km:e.target.value}))} style={{...IS,maxWidth:160}} />
-                  <p style={{fontSize:11,color:"#9B8B7A",marginTop:4}}>Endereços além dessa distância ficam bloqueados no checkout.</p>
+                  <p style={{fontSize:11,color:"var(--ad-muted)",marginTop:4}}>Endereços além dessa distância ficam bloqueados no checkout.</p>
                 </div>
-                <button onClick={saveStore} disabled={saving} style={{marginTop:12,background:"#8B1A1A",color:"#fff",border:"none",borderRadius:12,padding:"12px 24px",fontWeight:800,fontSize:14,cursor:"pointer"}}>{saving?"Salvando...":"💾 Salvar Alterações"}</button>
+                <button onClick={saveStore} disabled={saving} style={{marginTop:12,background:"var(--ad-accent)",color:"#fff",border:"none",borderRadius:12,padding:"12px 24px",fontWeight:800,fontSize:14,cursor:"pointer"}}>{saving?"Salvando...":"Salvar alterações"}</button>
               </div>
 
-              <div style={{background:"#fff",borderRadius:16,padding:24,boxShadow:"0 2px 12px rgba(0,0,0,0.06)",marginBottom:20}}>
-                <h3 style={{fontWeight:800,marginBottom:8}}>🗺️ Mapa do raio de entrega</h3>
-                <p style={{fontSize:12,color:"#9B8B7A",marginBottom:16}}>Cada círculo colorido representa uma faixa de distância cadastrada abaixo. Passe o mouse sobre um círculo pra ver o preço.</p>
+              <div className="ad-card" style={{marginBottom:16}}>
+                <h3 style={{marginBottom:8}}>Mapa do raio de entrega</h3>
+                <p style={{fontSize:12,color:"var(--ad-muted)",marginBottom:16}}>Cada círculo colorido representa uma faixa de distância cadastrada abaixo. Passe o mouse sobre um círculo pra ver o preço.</p>
                 <DeliveryRadiusMap lat={store.store_lat} lng={store.store_lng} maxKm={store.max_delivery_km} zones={deliveryZones} />
               </div>
 
-              <div style={{background:"#fff",borderRadius:16,padding:24,boxShadow:"0 2px 12px rgba(0,0,0,0.06)",marginBottom:20}}>
-                <h3 style={{fontWeight:800,marginBottom:8}}>💰 Faixas de preço por distância</h3>
-                <p style={{fontSize:12,color:"#9B8B7A",marginBottom:16}}>Ex: de 0 a 3km cobra R$5, de 3 a 6km cobra R$8. As faixas não podem ter buracos entre elas.</p>
-                {deliveryZones.length===0&&<p style={{fontSize:13,color:"#9B8B7A",marginBottom:12}}>Nenhuma faixa cadastrada ainda — sem faixas, o app usa a taxa fixa configurada em "Minha Loja".</p>}
+              <div className="ad-card" style={{marginBottom:16}}>
+                <h3 style={{marginBottom:8}}>Faixas de preço por distância</h3>
+                <p style={{fontSize:12,color:"var(--ad-muted)",marginBottom:16}}>Ex: de 0 a 3km cobra R$5, de 3 a 6km cobra R$8. As faixas não podem ter buracos entre elas.</p>
+                {deliveryZones.length===0&&<p style={{fontSize:13,color:"var(--ad-muted)",marginBottom:12}}>Nenhuma faixa cadastrada ainda — sem faixas, o app usa a taxa fixa configurada em "Minha Loja".</p>}
                 {[...deliveryZones].sort((a,b)=>a.min_km-b.min_km).map(z=>(
                   <div key={z.id} style={{display:"flex",alignItems:"center",gap:8,padding:"10px 0",borderBottom:"1px solid #F5F0EB"}}>
-                    <span style={{fontSize:12,color:"#9B8B7A"}}>de</span>
-                    <input type="number" step="0.1" defaultValue={z.min_km} onBlur={e=>updateZone(z.id,"min_km",e.target.value)} style={{width:70,border:"2px solid #E5DDD5",borderRadius:8,padding:"6px 8px",outline:"none",fontSize:13,textAlign:"center"}} />
-                    <span style={{fontSize:12,color:"#9B8B7A"}}>a</span>
-                    <input type="number" step="0.1" defaultValue={z.max_km} onBlur={e=>updateZone(z.id,"max_km",e.target.value)} style={{width:70,border:"2px solid #E5DDD5",borderRadius:8,padding:"6px 8px",outline:"none",fontSize:13,textAlign:"center"}} />
-                    <span style={{fontSize:12,color:"#9B8B7A"}}>km →</span>
-                    <span style={{fontSize:12,color:"#9B8B7A"}}>R$</span>
-                    <input type="number" step="0.01" defaultValue={z.fee} onBlur={e=>updateZone(z.id,"fee",e.target.value)} style={{width:80,border:"2px solid #E5DDD5",borderRadius:8,padding:"6px 8px",outline:"none",fontSize:13,textAlign:"center"}} />
-                    <button onClick={()=>deleteZone(z.id)} style={{marginLeft:"auto",background:"#FEE2E2",border:"none",borderRadius:8,padding:"6px 10px",cursor:"pointer",color:"#991B1B",fontWeight:700}}>✕</button>
+                    <span style={{fontSize:12,color:"var(--ad-muted)"}}>de</span>
+                    <input type="number" step="0.1" defaultValue={z.min_km} onBlur={e=>updateZone(z.id,"min_km",e.target.value)} style={{width:70,border:"1px solid var(--ad-line)",borderRadius:8,padding:"6px 8px",outline:"none",fontSize:13,textAlign:"center"}} />
+                    <span style={{fontSize:12,color:"var(--ad-muted)"}}>a</span>
+                    <input type="number" step="0.1" defaultValue={z.max_km} onBlur={e=>updateZone(z.id,"max_km",e.target.value)} style={{width:70,border:"1px solid var(--ad-line)",borderRadius:8,padding:"6px 8px",outline:"none",fontSize:13,textAlign:"center"}} />
+                    <span style={{fontSize:12,color:"var(--ad-muted)"}}>km →</span>
+                    <span style={{fontSize:12,color:"var(--ad-muted)"}}>R$</span>
+                    <input type="number" step="0.01" defaultValue={z.fee} onBlur={e=>updateZone(z.id,"fee",e.target.value)} style={{width:80,border:"1px solid var(--ad-line)",borderRadius:8,padding:"6px 8px",outline:"none",fontSize:13,textAlign:"center"}} />
+                    <button onClick={()=>deleteZone(z.id)} style={{marginLeft:"auto",background:"#FEE2E2",border:"none",borderRadius:8,padding:"6px 10px",cursor:"pointer",color:"#991B1B",fontWeight:700,display:"inline-flex"}}><Ico n="x" s={15} /></button>
                   </div>
                 ))}
                 <div style={{display:"flex",alignItems:"center",gap:8,marginTop:16,flexWrap:"wrap"}}>
-                  <span style={{fontSize:12,color:"#9B8B7A"}}>de</span>
-                  <input type="number" step="0.1" value={newZone.min_km} onChange={e=>setNewZone(p=>({...p,min_km:e.target.value}))} placeholder="0" style={{width:70,border:"2px solid #E5DDD5",borderRadius:8,padding:"6px 8px",outline:"none",fontSize:13,textAlign:"center"}} />
-                  <span style={{fontSize:12,color:"#9B8B7A"}}>a</span>
-                  <input type="number" step="0.1" value={newZone.max_km} onChange={e=>setNewZone(p=>({...p,max_km:e.target.value}))} placeholder="3" style={{width:70,border:"2px solid #E5DDD5",borderRadius:8,padding:"6px 8px",outline:"none",fontSize:13,textAlign:"center"}} />
-                  <span style={{fontSize:12,color:"#9B8B7A"}}>km →</span>
-                  <span style={{fontSize:12,color:"#9B8B7A"}}>R$</span>
-                  <input type="number" step="0.01" value={newZone.fee} onChange={e=>setNewZone(p=>({...p,fee:e.target.value}))} placeholder="5.00" style={{width:80,border:"2px solid #E5DDD5",borderRadius:8,padding:"6px 8px",outline:"none",fontSize:13,textAlign:"center"}} />
-                  <button onClick={addZone} style={{background:"#8B1A1A",color:"#fff",border:"none",borderRadius:8,padding:"7px 16px",cursor:"pointer",fontWeight:700,fontSize:13}}>+ Adicionar</button>
+                  <span style={{fontSize:12,color:"var(--ad-muted)"}}>de</span>
+                  <input type="number" step="0.1" value={newZone.min_km} onChange={e=>setNewZone(p=>({...p,min_km:e.target.value}))} placeholder="0" style={{width:70,border:"1px solid var(--ad-line)",borderRadius:8,padding:"6px 8px",outline:"none",fontSize:13,textAlign:"center"}} />
+                  <span style={{fontSize:12,color:"var(--ad-muted)"}}>a</span>
+                  <input type="number" step="0.1" value={newZone.max_km} onChange={e=>setNewZone(p=>({...p,max_km:e.target.value}))} placeholder="3" style={{width:70,border:"1px solid var(--ad-line)",borderRadius:8,padding:"6px 8px",outline:"none",fontSize:13,textAlign:"center"}} />
+                  <span style={{fontSize:12,color:"var(--ad-muted)"}}>km →</span>
+                  <span style={{fontSize:12,color:"var(--ad-muted)"}}>R$</span>
+                  <input type="number" step="0.01" value={newZone.fee} onChange={e=>setNewZone(p=>({...p,fee:e.target.value}))} placeholder="5.00" style={{width:80,border:"1px solid var(--ad-line)",borderRadius:8,padding:"6px 8px",outline:"none",fontSize:13,textAlign:"center"}} />
+                  <button onClick={addZone} style={{background:"var(--ad-accent)",color:"#fff",border:"none",borderRadius:8,padding:"7px 16px",cursor:"pointer",fontWeight:700,fontSize:13}}>+ Adicionar</button>
                 </div>
               </div>
             </div>
           )}
 
           {section==="store"&&(
-            <div style={{maxWidth:600}}>
+            <div style={{maxWidth:720}}>
               <div style={{background:"#EFF6FF",borderRadius:16,padding:20,marginBottom:20,border:"2px solid #BFDBFE"}}>
-                <p style={{fontSize:12,fontWeight:700,color:"#1D4ED8",marginBottom:6}}>🔗 Link público do seu cardápio</p>
+                <p style={{fontSize:12,fontWeight:700,color:"#1D4ED8",marginBottom:6}}>Link público do seu cardápio</p>
                 <p style={{fontSize:14,fontWeight:700,color:"#1A1A1A",wordBreak:"break-all"}}>{typeof window!=="undefined"?`${window.location.origin}/loja/${store.slug}`:`/loja/${store.slug}`}</p>
                 <p style={{fontSize:11,color:"#6B7280",marginTop:6}}>Compartilhe esse link com seus clientes (Instagram, WhatsApp, etc).</p>
               </div>
-              <div style={{background:"#fff",borderRadius:16,padding:24,boxShadow:"0 2px 12px rgba(0,0,0,0.06)",marginBottom:20}}>
-                <h3 style={{fontWeight:800,marginBottom:20}}>🏪 Informações</h3>
+              <div className="ad-card" style={{marginBottom:16}}>
+                <h3 style={{marginBottom:18}}>Informações</h3>
                 {[["name","Nome da Loja"],["slogan","Slogan"],["category","Categoria"],["delivery_time","Tempo de Entrega"],["prep_time","Tempo de Preparo"]].map(([f,l])=>(
                   <div key={f} style={{marginBottom:14}}>
-                    <label style={{fontSize:12,fontWeight:600,color:"#9B8B7A",display:"block",marginBottom:6}}>{l}</label>
+                    <label className="ad-label">{l}</label>
                     <input value={store[f]||""} onChange={e=>setStore(p=>({...p,[f]:e.target.value}))} style={IS} />
                   </div>
                 ))}
                 <div style={{marginBottom:14}}>
-                  <label style={{fontSize:12,fontWeight:600,color:"#9B8B7A",display:"block",marginBottom:6}}>WhatsApp para receber pedidos (com DDI+DDD, só números)</label>
+                  <label className="ad-label">WhatsApp para receber pedidos (com DDI+DDD, só números)</label>
                   <input value={store.whatsapp_number||""} onChange={e=>setStore(p=>({...p,whatsapp_number:e.target.value.replace(/\D/g,"")}))} placeholder="Ex: 5521999990000" style={IS} />
                 </div>
                 <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12,marginBottom:14}}>
-                  <div><label style={{fontSize:12,fontWeight:600,color:"#9B8B7A",display:"block",marginBottom:6}}>Taxa de Entrega fixa (R$)</label><input type="number" step="0.01" value={store.delivery_fee} onChange={e=>setStore(p=>({...p,delivery_fee:e.target.value}))} style={IS} /><p style={{fontSize:10,color:"#9B8B7A",marginTop:-8,marginBottom:12}}>Usada apenas se não houver faixas por distância na aba "Entrega".</p></div>
-                  <div><label style={{fontSize:12,fontWeight:600,color:"#9B8B7A",display:"block",marginBottom:6}}>Pedido Mínimo (R$)</label><input type="number" step="0.01" value={store.min_order} onChange={e=>setStore(p=>({...p,min_order:e.target.value}))} style={IS} /></div>
+                  <div><label className="ad-label">Taxa de Entrega fixa (R$)</label><input type="number" step="0.01" value={store.delivery_fee} onChange={e=>setStore(p=>({...p,delivery_fee:e.target.value}))} style={IS} /><p style={{fontSize:10,color:"var(--ad-muted)",marginTop:-8,marginBottom:12}}>Usada apenas se não houver faixas por distância na aba "Entrega".</p></div>
+                  <div><label className="ad-label">Pedido Mínimo (R$)</label><input type="number" step="0.01" value={store.min_order} onChange={e=>setStore(p=>({...p,min_order:e.target.value}))} style={IS} /></div>
                 </div>
                 <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}>
-                  <div><label style={{fontSize:12,fontWeight:600,color:"#9B8B7A",display:"block",marginBottom:6}}>🕐 Abre às</label><input type="time" value={store.open_time||"18:30"} onChange={e=>setStore(p=>({...p,open_time:e.target.value}))} style={IS} /></div>
-                  <div><label style={{fontSize:12,fontWeight:600,color:"#9B8B7A",display:"block",marginBottom:6}}>🕐 Fecha às</label><input type="time" value={store.close_time||"23:30"} onChange={e=>setStore(p=>({...p,close_time:e.target.value}))} style={IS} /></div>
+                  <div><label className="ad-label">Abre às</label><input type="time" value={store.open_time||"18:30"} onChange={e=>setStore(p=>({...p,open_time:e.target.value}))} style={IS} /></div>
+                  <div><label className="ad-label">Fecha às</label><input type="time" value={store.close_time||"23:30"} onChange={e=>setStore(p=>({...p,close_time:e.target.value}))} style={IS} /></div>
                 </div>
                 <div style={{marginTop:14}}>
-                  <label style={{fontSize:12,fontWeight:600,color:"#9B8B7A",display:"block",marginBottom:8}}>📅 Dias de funcionamento</label>
+                  <label className="ad-label" style={{marginBottom:8}}>Dias de funcionamento</label>
                   <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
                     {WEEKDAYS.map(d=>{
                       const openDays=(store.open_days||"0,1,2,3,4,5,6").split(",").map(Number);
@@ -1947,85 +2230,85 @@ function AdminArea({ products, setProducts, store, setStore, categories, setCate
                           const current=(store.open_days||"0,1,2,3,4,5,6").split(",").map(Number).filter(n=>!isNaN(n));
                           const updated=current.includes(d.val)?current.filter(v=>v!==d.val):[...current,d.val];
                           setStore(p=>({...p,open_days:updated.sort().join(",")}));
-                        }} style={{padding:"10px 14px",borderRadius:10,border:`2px solid ${active?"#8B1A1A":"#E5DDD5"}`,background:active?"#8B1A1A":"#fff",color:active?"#fff":"#1A1A1A",fontWeight:700,cursor:"pointer",fontSize:13,minWidth:52}}>{d.label}</button>
+                        }} style={{padding:"10px 14px",borderRadius:10,border:`2px solid ${active?"var(--ad-accent)":"var(--ad-line)"}`,background:active?"var(--ad-accent)":"#fff",color:active?"#fff":"#1A1A1A",fontWeight:700,cursor:"pointer",fontSize:13,minWidth:52}}>{d.label}</button>
                       );
                     })}
                   </div>
-                  <p style={{fontSize:11,color:"#9B8B7A",marginTop:8}}>Clique para ativar/desativar cada dia. Ex: só Qua a Dom → desative Seg e Ter.</p>
+                  <p style={{fontSize:11,color:"var(--ad-muted)",marginTop:8}}>Clique para ativar/desativar cada dia. Ex: só Qua a Dom → desative Seg e Ter.</p>
                 </div>
               </div>
-              <div style={{background:"#fff",borderRadius:16,padding:24,boxShadow:"0 2px 12px rgba(0,0,0,0.06)",marginBottom:20}}>
-                <h3 style={{fontWeight:800,marginBottom:4}}>🎨 Aparência do cardápio</h3>
-                <p style={{fontSize:12,color:"#9B8B7A",marginBottom:16}}>Essas escolhas aparecem só no cardápio do cliente — o painel admin continua com a cara padrão.</p>
+              <div className="ad-card" style={{marginBottom:16}}>
+                <h3 style={{marginBottom:4}}>Aparência do cardápio</h3>
+                <p style={{fontSize:12,color:"var(--ad-muted)",marginBottom:16}}>Essas escolhas aparecem só no cardápio do cliente — o painel admin continua com a cara padrão.</p>
                 <div style={{marginBottom:20}}>
-                  <label style={{fontSize:12,fontWeight:600,color:"#9B8B7A",display:"block",marginBottom:6}}>Cor principal da marca (botões, preços, destaques)</label>
+                  <label className="ad-label">Cor principal da marca (botões, preços, destaques)</label>
                   <div style={{display:"flex",gap:12,alignItems:"center"}}>
                     <input type="color" value={store.title_color||"#8B1A1A"} onChange={e=>setStore(p=>({...p,title_color:e.target.value}))} style={{width:50,height:40,border:"none",borderRadius:8,cursor:"pointer"}} />
-                    <input value={store.title_color||"#8B1A1A"} onChange={e=>setStore(p=>({...p,title_color:e.target.value}))} style={{flex:1,border:"2px solid #E5DDD5",borderRadius:10,padding:"10px 14px",outline:"none",fontSize:14}} />
+                    <input value={store.title_color||"#8B1A1A"} onChange={e=>setStore(p=>({...p,title_color:e.target.value}))} style={{flex:1,border:"1px solid var(--ad-line)",borderRadius:10,padding:"10px 14px",outline:"none",fontSize:14}} />
                     <span className="st" style={{fontSize:20,color:store.title_color||"#8B1A1A"}}>{store.name}</span>
                   </div>
                 </div>
                 <div style={{marginBottom:20}}>
-                  <label style={{fontSize:12,fontWeight:600,color:"#9B8B7A",display:"block",marginBottom:6}}>Cor de fundo do cardápio</label>
+                  <label className="ad-label">Cor de fundo do cardápio</label>
                   <div style={{display:"flex",gap:12,alignItems:"center"}}>
-                    <input type="color" value={store.background_color||"#F5F0EB"} onChange={e=>setStore(p=>({...p,background_color:e.target.value}))} style={{width:50,height:40,border:"none",borderRadius:8,cursor:"pointer"}} />
-                    <input value={store.background_color||"#F5F0EB"} onChange={e=>setStore(p=>({...p,background_color:e.target.value}))} style={{flex:1,border:"2px solid #E5DDD5",borderRadius:10,padding:"10px 14px",outline:"none",fontSize:14}} />
+                    <input type="color" value={store.background_color||"var(--ad-soft)"} onChange={e=>setStore(p=>({...p,background_color:e.target.value}))} style={{width:50,height:40,border:"none",borderRadius:8,cursor:"pointer"}} />
+                    <input value={store.background_color||"var(--ad-soft)"} onChange={e=>setStore(p=>({...p,background_color:e.target.value}))} style={{flex:1,border:"1px solid var(--ad-line)",borderRadius:10,padding:"10px 14px",outline:"none",fontSize:14}} />
                   </div>
                 </div>
                 <div style={{marginBottom:20}}>
-                  <label style={{fontSize:12,fontWeight:600,color:"#9B8B7A",display:"block",marginBottom:6}}>Fonte do cardápio</label>
+                  <label className="ad-label">Fonte do cardápio</label>
                   <select value={store.font_family||"Inter"} onChange={e=>setStore(p=>({...p,font_family:e.target.value}))} style={IS}>
                     {FONT_OPTIONS.map(f=>(<option key={f.value} value={f.value}>{f.label}</option>))}
                   </select>
                   <p className="st" style={{fontFamily:`'${store.font_family||"Inter"}', sans-serif`,fontSize:22,color:store.title_color||"#8B1A1A",marginTop:-6}}>{store.name || "Pré-visualização do nome"}</p>
                 </div>
                 <div>
-                  <label style={{fontSize:12,fontWeight:600,color:"#9B8B7A",display:"block",marginBottom:6}}>Formato da logo</label>
+                  <label className="ad-label">Formato da logo</label>
                   <div style={{display:"flex",gap:12}}>
-                    {[["circle","⭕ Redonda"],["square","⬜ Quadrada"]].map(([v,l])=>(
-                      <button key={v} onClick={()=>setStore(p=>({...p,logo_shape:v}))} style={{flex:1,padding:10,borderRadius:12,border:`2px solid ${store.logo_shape===v?"#8B1A1A":"#E5DDD5"}`,background:store.logo_shape===v?"#FFF5F5":"#fff",fontWeight:700,cursor:"pointer"}}>{l}</button>
+                    {[["circle","Redonda"],["square","Quadrada"]].map(([v,l])=>(
+                      <button key={v} onClick={()=>setStore(p=>({...p,logo_shape:v}))} style={{flex:1,padding:10,borderRadius:12,border:`2px solid ${store.logo_shape===v?"var(--ad-accent)":"var(--ad-line)"}`,background:store.logo_shape===v?"#FFF5F5":"#fff",fontWeight:700,cursor:"pointer"}}>{l}</button>
                     ))}
                   </div>
                 </div>
               </div>
-              <div style={{background:"#fff",borderRadius:16,padding:24,boxShadow:"0 2px 12px rgba(0,0,0,0.06)",marginBottom:20}}>
-                <h3 style={{fontWeight:800,marginBottom:16}}>🖼️ Banner</h3>
+              <div className="ad-card" style={{marginBottom:16}}>
+                <h3 style={{marginBottom:16}}>Banner</h3>
                 <ImageUpload value={store.banner?.startsWith("data:")?store.banner:null} onChange={img=>setStore(p=>({...p,banner:img}))} style={{marginBottom:12}} />
-                <label style={{fontSize:12,fontWeight:600,color:"#9B8B7A",display:"block",marginBottom:6}}>Ou cole um link</label>
+                <label className="ad-label">Ou cole um link</label>
                 <input placeholder="https://..." value={store.banner?.startsWith("data:")?"":store.banner||""} onChange={e=>setStore(p=>({...p,banner:e.target.value}))} style={IS} />
               </div>
-              <div style={{background:"#fff",borderRadius:16,padding:24,boxShadow:"0 2px 12px rgba(0,0,0,0.06)",marginBottom:20}}>
-                <h3 style={{fontWeight:800,marginBottom:16}}>🏷️ Logo</h3>
-                <label style={{fontSize:12,fontWeight:600,color:"#9B8B7A",display:"block",marginBottom:6}}>Emoji</label>
+              <div className="ad-card" style={{marginBottom:16}}>
+                <h3 style={{marginBottom:16}}>Logo</h3>
+                <label className="ad-label">Emoji</label>
                 <input placeholder="🍗" value={(store.logo?.startsWith("data:")||store.logo?.startsWith("http"))?"":store.logo||""} onChange={e=>setStore(p=>({...p,logo:e.target.value}))} style={{...IS,fontSize:24,textAlign:"center"}} />
-                <label style={{fontSize:12,fontWeight:600,color:"#9B8B7A",display:"block",marginBottom:6}}>Ou faça upload (PNG recomendado)</label>
+                <label className="ad-label">Ou faça upload (PNG recomendado)</label>
                 <ImageUpload value={store.logo?.startsWith("data:")?store.logo:null} onChange={img=>setStore(p=>({...p,logo:img}))} />
-                <p style={{fontSize:11,color:"#9B8B7A",marginTop:8}}>Ao enviar uma imagem, ela também aparece como o ícone da aba do navegador (favicon).</p>
+                <p style={{fontSize:11,color:"var(--ad-muted)",marginTop:8}}>Ao enviar uma imagem, ela também aparece como o ícone da aba do navegador (favicon).</p>
               </div>
-              <button onClick={saveStore} disabled={saving} style={{width:"100%",background:"#8B1A1A",color:"#fff",border:"none",borderRadius:14,padding:16,fontWeight:800,fontSize:16,cursor:"pointer",marginBottom:16}}>
-                {saving?"Salvando...":"💾 Salvar Alterações"}
+              <button onClick={saveStore} disabled={saving} style={{width:"100%",background:"var(--ad-accent)",color:"#fff",border:"none",borderRadius:14,padding:16,fontWeight:800,fontSize:16,cursor:"pointer",marginBottom:16}}>
+                {saving?"Salvando...":"Salvar alterações"}
               </button>
-              <div style={{background:"#fff",borderRadius:16,padding:24,boxShadow:"0 2px 12px rgba(0,0,0,0.06)"}}>
-                <h3 style={{fontWeight:800,marginBottom:12}}>🔴🟢 Status</h3>
+              <div className="ad-card">
+                <h3 style={{marginBottom:12}}>Status da loja</h3>
                 <button onClick={toggleStore} style={{background:store.is_open?"#FEE2E2":"#D1FAE5",border:"none",borderRadius:12,padding:"14px 28px",fontWeight:800,cursor:"pointer",fontSize:15,color:store.is_open?"#991B1B":"#065F46"}}>
-                  {store.is_open?"🔴 Fechar a Loja":"🟢 Abrir a Loja"}
+                  {store.is_open?"Fechar a loja":"Abrir a loja"}
                 </button>
               </div>
             </div>
           )}
 
           {section==="orders"&&(
-            <div style={{maxWidth:700}}>
+            <div style={{maxWidth:760}}>
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:20}}>
-                <p style={{color:"#9B8B7A",fontSize:14}}>{orders.length} pedido{orders.length!==1?"s":""}</p>
-                <button onClick={loadOrders} disabled={ordersLoading} style={{background:"#8B1A1A",color:"#fff",border:"none",borderRadius:10,padding:"9px 16px",fontWeight:700,fontSize:13,cursor:ordersLoading?"default":"pointer",opacity:ordersLoading?0.7:1}}>{ordersLoading?"Atualizando...":"🔄 Atualizar"}</button>
+                <p style={{color:"var(--ad-muted)",fontSize:14}}>{orders.length} pedido{orders.length!==1?"s":""}</p>
+                <button onClick={loadOrders} disabled={ordersLoading} style={{background:"var(--ad-accent)",color:"#fff",border:"none",borderRadius:10,padding:"9px 16px",fontWeight:700,fontSize:13,cursor:ordersLoading?"default":"pointer",opacity:ordersLoading?0.7:1}}>{ordersLoading?"Atualizando...":"Atualizar"}</button>
               </div>
 
               {orders.length===0&&!ordersLoading&&(
-                <div style={{textAlign:"center",padding:60,color:"#9B8B7A",background:"#fff",borderRadius:16}}>
-                  <div style={{fontSize:48,marginBottom:12}}>📋</div>
+                <div style={{textAlign:"center",padding:60,color:"var(--ad-muted)",background:"#fff",borderRadius:16}}>
+                  <div style={{marginBottom:10,color:"#C4C8CF"}}><Ico n="receipt" s={40} w={1.5} /></div>
                   <p style={{fontWeight:700,fontSize:16,marginBottom:8}}>Nenhum pedido ainda</p>
-                  <p style={{fontSize:13,maxWidth:360,margin:"0 auto",lineHeight:1.6}}>Assim que um cliente finalizar uma compra, o pedido aparece aqui automaticamente — além de chegar no seu WhatsApp <strong style={{color:"#8B1A1A"}}>{store.whatsapp_number||"(configure em Minha Loja)"}</strong>.</p>
+                  <p style={{fontSize:13,maxWidth:360,margin:"0 auto",lineHeight:1.6}}>Assim que um cliente finalizar uma compra, o pedido aparece aqui automaticamente — além de chegar no seu WhatsApp <strong style={{color:"var(--ad-accent)"}}>{store.whatsapp_number||"(configure em Minha Loja)"}</strong>.</p>
                 </div>
               )}
 
@@ -2035,38 +2318,39 @@ function AdminArea({ products, setProducts, store, setStore, categories, setCate
                 const items = Array.isArray(o.items) ? o.items : [];
                 const createdDate = o.created_at ? new Date(o.created_at) : null;
                 return (
-                  <div key={o.id} style={{background:"#fff",borderRadius:16,padding:20,marginBottom:14,boxShadow:"0 2px 12px rgba(0,0,0,0.06)"}}>
+                  <div key={o.id} className="ad-card" style={{marginBottom:12}}>
                     <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:10,flexWrap:"wrap",gap:8}}>
                       <div>
                         <p style={{fontWeight:800,fontSize:15}}>{o.customer_name}</p>
-                        <p style={{fontSize:12,color:"#9B8B7A"}}>{o.customer_phone} {createdDate?`• ${createdDate.toLocaleDateString("pt-BR")} ${createdDate.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}`:""}</p>
+                        <p style={{fontSize:12,color:"var(--ad-muted)"}}>{o.customer_phone} {createdDate?`• ${createdDate.toLocaleDateString("pt-BR")} ${createdDate.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}`:""}</p>
                       </div>
-                      <span style={{background:"#F5F0EB",padding:"4px 12px",borderRadius:20,fontSize:11,fontWeight:700,color:"#8B1A1A"}}>{STATUS_LABELS[o.status]||o.status}</span>
+                      <span className={`ad-pill ${statusTone(o.status)}`}>{STATUS_LABELS[o.status]||o.status}</span>
                     </div>
-                    <div style={{background:"#F5F0EB",borderRadius:10,padding:12,marginBottom:10}}>
+                    <div style={{background:"var(--ad-soft)",borderRadius:10,padding:12,marginBottom:10}}>
                       {items.map((it,i)=>(
                         <p key={i} style={{fontSize:13,marginBottom:2}}>{it.qty}x {it.name}{it.extrasText?` (${it.extrasText})`:""}</p>
                       ))}
                     </div>
-                    <div style={{display:"flex",justifyContent:"space-between",fontSize:12,color:"#9B8B7A",marginBottom:10,flexWrap:"wrap",gap:6}}>
-                      <span>{o.order_type==="delivery"?"🛵 Entrega":"🏪 Retirada"}</span>
-                      <span>💳 {(o.payment||"").toUpperCase()}</span>
-                      <span style={{fontWeight:700,color:"#8B1A1A"}}>Total: R$ {Number(o.total).toFixed(2)}</span>
+                    <div style={{display:"flex",justifyContent:"space-between",fontSize:12,color:"var(--ad-muted)",marginBottom:10,flexWrap:"wrap",gap:6}}>
+                      <span>{o.order_type==="delivery"?"Entrega":"Retirada"}</span>
+                      <span>Pagamento: {(o.payment||"").toUpperCase()}</span>
+                      <span style={{fontWeight:700,color:"var(--ad-accent)"}}>Total: R$ {Number(o.total).toFixed(2)}</span>
                     </div>
                     {o.order_type==="delivery"&&o.address&&(
-                      <p style={{fontSize:12,color:"#9B8B7A",marginBottom:10}}>📍 {o.address}</p>
+                      <p style={{fontSize:12,color:"var(--ad-muted)",marginBottom:10}}>Endereço: {o.address}</p>
                     )}
                     {o.coupon_code&&(
-                      <p style={{fontSize:12,color:"#2ECC71",marginBottom:10}}>🎟️ Cupom {o.coupon_code} aplicado (− R$ {Number(o.discount).toFixed(2)})</p>
+                      <p style={{fontSize:12,color:"#16A34A",marginBottom:10}}>Cupom {o.coupon_code} aplicado (− R$ {Number(o.discount).toFixed(2)})</p>
                     )}
-                    <div style={{display:"flex",gap:8,alignItems:"center"}}>
+                    <div className="ad-order-st">{STATUS_FLOW.map((st,k)=><span key={st} className={k<=statusIdx?"on":""} />)}</div>
+                    <div style={{display:"flex",gap:8,alignItems:"center",marginTop:12}}>
                       {!isFinal&&(
-                        <button onClick={()=>advanceOrderStatus(o.id,o.status)} style={{background:"#8B1A1A",color:"#fff",border:"none",borderRadius:8,padding:"8px 16px",fontWeight:700,fontSize:12,cursor:"pointer"}}>
+                        <button onClick={()=>advanceOrderStatus(o.id,o.status)} style={{background:"var(--ad-accent)",color:"#fff",border:"none",borderRadius:8,padding:"8px 16px",fontWeight:700,fontSize:12,cursor:"pointer"}}>
                           Avançar para "{STATUS_LABELS[STATUS_FLOW[statusIdx+1]]}"
                         </button>
                       )}
-                      {isFinal&&<span style={{fontSize:12,color:"#2ECC71",fontWeight:700}}>✓ Pedido concluído</span>}
-                      <a href={`https://wa.me/${(o.customer_phone||"").replace(/\D/g,"")}`} target="_blank" rel="noreferrer" style={{background:"#25D366",color:"#fff",borderRadius:8,padding:"8px 14px",fontWeight:700,fontSize:12,textDecoration:"none"}}>📱 WhatsApp</a>
+                      {isFinal&&<span style={{fontSize:12,color:"#16A34A",fontWeight:700}}>✓ Pedido concluído</span>}
+                      <a href={`https://wa.me/${(o.customer_phone||"").replace(/\D/g,"")}`} target="_blank" rel="noreferrer" style={{background:"#25D366",color:"#fff",borderRadius:8,padding:"8px 14px",fontWeight:700,fontSize:12,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:6}}><Ico n="wa" s={15} />WhatsApp</a>
                     </div>
                   </div>
                 );
@@ -2076,7 +2360,7 @@ function AdminArea({ products, setProducts, store, setStore, categories, setCate
 
         </SectionErrorBoundary>
         </div>
-      </div>
+      </main>
     </div>
   );
 }
@@ -2148,7 +2432,7 @@ function OwnerAuth({ onAuthenticated, initialMode }) {
 
   if(mode==="landing"){
     return (
-      <div style={{minHeight:"100vh",background:"#0D0D0D",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:24,textAlign:"center"}}>
+      <div style={{minHeight:"100vh",background:"radial-gradient(circle at 15% 0%, #3B1510 0%, #0D0D0D 55%)",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:24,textAlign:"center"}}>
         <style>{globalStyles}</style>
         <img src={PLATFORM_LOGO} alt={PLATFORM_NAME} style={{maxWidth:320,width:"100%",marginBottom:8}} />
         <h1 className="st" style={{color:"#fff",fontSize:20,marginTop:4,marginBottom:8,letterSpacing:1}}>CARDÁPIO <span style={{color:"#F5A623"}}>FÁCIL BRASIL</span></h1>
@@ -2162,34 +2446,34 @@ function OwnerAuth({ onAuthenticated, initialMode }) {
   }
 
   return (
-    <div style={{minHeight:"100vh",background:"#0D0D0D",display:"flex",alignItems:"center",justifyContent:"center",padding:24}}>
+    <div style={{minHeight:"100vh",background:"radial-gradient(circle at 15% 0%, #3B1510 0%, #0D0D0D 55%)",display:"flex",alignItems:"center",justifyContent:"center",padding:24}}>
       <style>{globalStyles}</style>
-      <div style={{background:"#fff",borderRadius:20,padding:36,width:"100%",maxWidth:400,boxShadow:"0 20px 60px rgba(0,0,0,0.5)"}}>
+      <div style={{background:"#fff",borderRadius:18,padding:36,width:"100%",maxWidth:400,boxShadow:"0 20px 60px rgba(0,0,0,0.5)"}}>
         <div style={{textAlign:"center",marginBottom:8}}>
           <img src={PLATFORM_LOGO} alt={PLATFORM_NAME} style={{maxWidth:180,width:"100%"}} />
         </div>
         <h2 className="st" style={{fontSize:20,color:"#1A1A1A",textAlign:"center",marginBottom:4}}>{mode==="login"?"Entrar":"Criar sua conta"}</h2>
-        <p style={{color:"#9B8B7A",fontSize:13,textAlign:"center",marginBottom:24}}>{mode==="login"?"Acesse o painel do seu restaurante":"Comece a vender pelo seu cardápio digital"}</p>
+        <p style={{color:"#6B7280",fontSize:13,textAlign:"center",marginBottom:24}}>{mode==="login"?"Acesse o painel do seu restaurante":"Comece a vender pelo seu cardápio digital"}</p>
 
         {mode==="signup"&&(
           <div style={{marginBottom:14,textAlign:"left"}}>
-            <label style={{fontSize:12,fontWeight:600,color:"#9B8B7A",display:"block",marginBottom:6}}>Nome do seu restaurante</label>
-            <input value={restaurantName} onChange={e=>setRestaurantName(e.target.value)} placeholder="Ex: Cantina da Maria" style={{width:"100%",border:"2px solid #E5DDD5",borderRadius:10,padding:"11px 14px",outline:"none",fontSize:14}} onFocus={e=>e.target.style.borderColor="#F5A623"} onBlur={e=>e.target.style.borderColor="#E5DDD5"} />
+            <label style={{fontSize:12,fontWeight:600,color:"#6B7280",display:"block",marginBottom:6}}>Nome do seu restaurante</label>
+            <input value={restaurantName} onChange={e=>setRestaurantName(e.target.value)} placeholder="Ex: Cantina da Maria" style={{width:"100%",border:"1px solid #D5D8DE",borderRadius:10,padding:"11px 14px",outline:"none",fontSize:14}} onFocus={e=>e.target.style.borderColor="#F5A623"} onBlur={e=>e.target.style.borderColor="#E5DDD5"} />
           </div>
         )}
         <div style={{marginBottom:14,textAlign:"left"}}>
-          <label style={{fontSize:12,fontWeight:600,color:"#9B8B7A",display:"block",marginBottom:6}}>Email</label>
-          <input value={email} onChange={e=>setEmail(e.target.value)} type="email" placeholder="seuemail@exemplo.com" style={{width:"100%",border:"2px solid #E5DDD5",borderRadius:10,padding:"11px 14px",outline:"none",fontSize:14}} onFocus={e=>e.target.style.borderColor="#F5A623"} onBlur={e=>e.target.style.borderColor="#E5DDD5"} />
+          <label style={{fontSize:12,fontWeight:600,color:"#6B7280",display:"block",marginBottom:6}}>Email</label>
+          <input value={email} onChange={e=>setEmail(e.target.value)} type="email" placeholder="seuemail@exemplo.com" style={{width:"100%",border:"1px solid #D5D8DE",borderRadius:10,padding:"11px 14px",outline:"none",fontSize:14}} onFocus={e=>e.target.style.borderColor="#F5A623"} onBlur={e=>e.target.style.borderColor="#E5DDD5"} />
         </div>
         <div style={{marginBottom:20,textAlign:"left"}}>
-          <label style={{fontSize:12,fontWeight:600,color:"#9B8B7A",display:"block",marginBottom:6}}>Senha</label>
-          <input value={password} onChange={e=>setPassword(e.target.value)} type="password" placeholder="Mínimo 6 caracteres" style={{width:"100%",border:"2px solid #E5DDD5",borderRadius:10,padding:"11px 14px",outline:"none",fontSize:14}} onFocus={e=>e.target.style.borderColor="#F5A623"} onBlur={e=>e.target.style.borderColor="#E5DDD5"} onKeyDown={e=>e.key==="Enter"&&(mode==="login"?handleLogin():handleSignup())} />
+          <label style={{fontSize:12,fontWeight:600,color:"#6B7280",display:"block",marginBottom:6}}>Senha</label>
+          <input value={password} onChange={e=>setPassword(e.target.value)} type="password" placeholder="Mínimo 6 caracteres" style={{width:"100%",border:"1px solid #D5D8DE",borderRadius:10,padding:"11px 14px",outline:"none",fontSize:14}} onFocus={e=>e.target.style.borderColor="#F5A623"} onBlur={e=>e.target.style.borderColor="#E5DDD5"} onKeyDown={e=>e.key==="Enter"&&(mode==="login"?handleLogin():handleSignup())} />
         </div>
         {error&&<p style={{color:"#EF4444",fontSize:13,marginBottom:14,background:"#FEE2E2",padding:"8px 12px",borderRadius:8}}>{error}</p>}
         <button onClick={mode==="login"?handleLogin:handleSignup} disabled={loading} style={{width:"100%",background:"#1A1A1A",color:"#fff",border:"none",borderRadius:12,padding:14,fontWeight:800,fontSize:15,cursor:loading?"default":"pointer",opacity:loading?0.7:1,marginBottom:12}}>
           {loading?"Aguarde...":(mode==="login"?"Entrar →":"Criar Conta →")}
         </button>
-        <button onClick={()=>{setMode(mode==="login"?"signup":"login");setError("");}} style={{width:"100%",background:"transparent",border:"none",color:"#9B8B7A",fontSize:13,cursor:"pointer",padding:8}}>
+        <button onClick={()=>{setMode(mode==="login"?"signup":"login");setError("");}} style={{width:"100%",background:"transparent",border:"none",color:"#6B7280",fontSize:13,cursor:"pointer",padding:8}}>
           {mode==="login"?"Ainda não tem conta? Criar cardápio":"Já tem conta? Entrar"}
         </button>
       </div>
