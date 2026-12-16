@@ -43,21 +43,23 @@
         var shownAt = 0;
 
         function fill(s) {
-          if (!s || boot.getAttribute("data-filled")) return;
-          boot.setAttribute("data-filled", "1");
+          if (!s) return;
           if (isHex(s.color)) boot.style.backgroundColor = s.color;
-          var logo = document.createElement("div");
-          logo.className = "b-logo" + (s.shape === "circle" ? " c" : "");
-          if (isImg(s.logo)) { var img = document.createElement("img"); img.src = s.logo; img.alt = ""; logo.appendChild(img); }
-          else logo.textContent = s.logo || "🍽️";
-          boot.appendChild(logo);
-          if (s.name) {
+          var hasLogo = boot.querySelector(".b-logo"), hasName = boot.querySelector(".b-name");
+          if (!hasLogo && s.logo) {
+            var logo = document.createElement("div");
+            logo.className = "b-logo" + (s.shape === "circle" ? " c" : "");
+            if (isImg(s.logo)) { var img = document.createElement("img"); img.src = s.logo; img.alt = ""; logo.appendChild(img); }
+            else logo.textContent = s.logo;
+            boot.insertBefore(logo, boot.firstChild);
+          }
+          if (!hasName && s.name) {
             var name = document.createElement("p");
             name.className = "b-name";
             name.textContent = s.name;
             boot.appendChild(name);
           }
-          shownAt = Date.now();
+          if (!shownAt && (s.logo || s.name)) shownAt = Date.now();
         }
         if (info) fill(info);
 
@@ -67,7 +69,7 @@
           boot.setAttribute("data-done", "1");
           try { sessionStorage.setItem("cf-intro-" + slug, "1"); } catch (e) {}
           if (s) {
-            try { localStorage.setItem("cf-store-" + slug, JSON.stringify({ name: s.name, color: s.color, shape: s.shape, logo: s.logo && s.logo.length < 150000 ? s.logo : "" })); } catch (e) {}
+            try { localStorage.setItem("cf-store-" + slug, JSON.stringify({ name: s.name, color: s.color, shape: s.shape, logo: s.logo && s.logo.length < 1500000 ? s.logo : "" })); } catch (e) {}
             if (isHex(s.color)) boot.style.backgroundColor = s.color;
             fill(s);
           }

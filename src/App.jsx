@@ -2215,7 +2215,7 @@ export default function App() {
   const isAdminRoute = path==="/admin" || path.startsWith("/admin/");
 
   useEffect(()=>{
-    document.title = routeSlug ? (store.name||"Cardápio") : PLATFORM_NAME;
+    document.title = routeSlug ? (store===DEFAULT_STORE ? "Cardápio" : (store.name||"Cardápio")) : PLATFORM_NAME;
     const isImageLogo = routeSlug && store.logo && (store.logo.startsWith("data:")||store.logo.startsWith("http"));
     if(isImageLogo){
       let mime = "image/png";
