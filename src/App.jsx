@@ -80,6 +80,145 @@ const globalStyles = `
   .st { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; }
 `;
 
+// Visual da loja (cardápio do cliente). Usa a cor da marca de cada restaurante (--brand).
+const storeStyles = `
+  .cf { min-height: 100vh; background: var(--bg, #F7F2EC); color: #1d1410; --ink: #1d1410; --mute: #7a6a5f; --line: rgba(29,20,16,.09); --card: #fff; --night: #160b08; }
+  .cf button { font: inherit; color: inherit; }
+  .cf-wrap { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+  .cf-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; margin-right: 6px; box-shadow: 0 0 0 3px rgba(34,197,94,.25); vertical-align: 1px; }
+
+  .cf-intro { position: fixed; inset: 0; z-index: 1000; background: var(--brand); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; animation: cfIntroOut .55s cubic-bezier(.7,0,.3,1) 1.15s forwards; }
+  .cf-intro-logo { background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,.35); animation: cfPop .7s cubic-bezier(.2,1.4,.4,1) both; }
+  .cf-intro-logo img, .cf-top-logo img { width: 100%; height: 100%; object-fit: cover; }
+  .cf-intro-name { color: #fff; font-size: 30px; letter-spacing: 2px; animation: cfUp .6s ease .25s both; }
+  @keyframes cfPop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @keyframes cfUp { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes cfIntroOut { to { transform: translateY(-100%); visibility: hidden; } }
+
+  .cf-top { position: sticky; top: 0; z-index: 300; background: rgba(22,11,8,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #fff; }
+  .cf-top-in { max-width: 1080px; margin: 0 auto; padding: 10px 18px; display: flex; align-items: center; gap: 12px; }
+  .cf-top-logo { background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
+  .cf-top-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+  .cf-top-txt strong { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cf-top-txt span { font-size: 12px; color: rgba(255,255,255,.7); }
+  .cf-top-act { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  .cf-ghost { background: transparent; border: 1px solid rgba(255,255,255,.22); color: #fff !important; border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .cf-bag { background: var(--brand); border: none; color: #fff !important; border-radius: 999px; padding: 8px 8px 8px 15px; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+  .cf-bag span { background: #fff; color: var(--brand); border-radius: 999px; min-width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; padding: 0 6px; }
+
+  .cf-hero { position: relative; min-height: 520px; display: flex; align-items: flex-end; overflow: hidden; background: var(--night); color: #fff; }
+  .cf-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: cfZoom 14s ease-out both; }
+  @keyframes cfZoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+  .cf-hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22,11,8,.15) 0%, rgba(22,11,8,.55) 45%, rgba(22,11,8,.96) 100%); }
+  .cf-hero-in { position: relative; max-width: 1080px; width: 100%; margin: 0 auto; padding: 120px 18px 34px; animation: cfUp .8s ease .2s both; }
+  .cf-eyebrow { display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18); padding: 7px 13px; border-radius: 999px; }
+  .cf-hero h1 { font-size: clamp(40px, 7vw, 72px); line-height: .95; margin: 16px 0 12px; color: #fff; max-width: 760px; }
+  .cf-slogan { font-size: 17px; line-height: 1.55; color: rgba(255,255,255,.82); max-width: 560px; }
+  .cf-hello { margin-top: 8px; font-size: 14px; color: rgba(255,255,255,.7); }
+  .cf-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .cf-btn { background: var(--brand); color: #fff !important; border: none; border-radius: 14px; padding: 15px 24px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 26px rgba(0,0,0,.25); transition: transform .15s ease, filter .15s ease; }
+  .cf-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+  .cf-btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+  .cf-btn-line { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.3); box-shadow: none; }
+  .cf-facts { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1px; margin-top: 30px; background: rgba(255,255,255,.14); border-radius: 16px; overflow: hidden; max-width: 760px; }
+  .cf-facts div { background: rgba(22,11,8,.62); padding: 14px 16px; display: flex; flex-direction: column; gap: 3px; }
+  .cf-facts b { font-size: 16px; }
+  .cf-facts span { font-size: 12px; color: rgba(255,255,255,.62); }
+
+  .cf-h2 { font-size: 22px; font-weight: 800; letter-spacing: -.3px; margin-bottom: 14px; display: flex; align-items: baseline; gap: 10px; color: var(--ink); }
+  .cf-h2 small { font-size: 13px; font-weight: 500; color: var(--mute); }
+  .cf-best { padding-top: 32px; }
+  .cf-rail { display: grid; grid-auto-flow: column; grid-auto-columns: 210px; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: none; }
+  .cf-rail::-webkit-scrollbar { display: none; }
+  .cf-tile { scroll-snap-align: start; background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; text-align: left; cursor: pointer; padding: 0; transition: transform .2s ease, box-shadow .2s ease; }
+  .cf-tile:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(29,20,16,.12); }
+  .cf-tile-img { position: relative; aspect-ratio: 4/3; background: #efe7df; }
+  .cf-tile-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cf-tile-img .cf-tag { position: absolute; top: 10px; left: 10px; }
+  .cf-tile-body { padding: 12px 14px 14px; }
+  .cf-tile-body strong { display: block; font-size: 14px; line-height: 1.3; min-height: 36px; }
+  .cf-tile-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; font-weight: 800; color: var(--brand); }
+  .cf-tile-foot i { font-style: normal; width: 30px; height: 30px; border-radius: 50%; background: var(--brand); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 19px; }
+
+  .cf-bar { position: sticky; top: 58px; z-index: 200; background: color-mix(in srgb, var(--bg, #F7F2EC) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); margin-top: 26px; padding: 12px 0 0; }
+  .cf-search { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 0 14px; color: var(--mute); }
+  .cf-search input { flex: 1; border: none; outline: none; background: transparent; padding: 12px 0; font-size: 15px; color: var(--ink); }
+  .cf-search button { border: none; background: transparent; font-size: 22px; cursor: pointer; color: var(--mute); }
+  .cf-chips { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0; scrollbar-width: none; }
+  .cf-chips::-webkit-scrollbar { display: none; }
+  .cf-chips button { white-space: nowrap; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 15px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s ease; }
+  .cf-chips button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .cf-menu { padding-top: 20px; padding-bottom: 120px; }
+  .cf-sec { margin-bottom: 34px; scroll-margin-top: 140px; }
+  .cf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+  .cf-card { display: flex; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .cf-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(29,20,16,.09); border-color: transparent; }
+  .cf-card.off { opacity: .55; }
+  .cf-card-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .cf-card-txt h3 { font-size: 15.5px; line-height: 1.3; font-weight: 700; }
+  .cf-card-txt p { font-size: 13px; line-height: 1.5; color: var(--mute); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .cf-card-txt b { margin-top: auto; font-size: 16px; color: var(--ink); }
+  .cf-card-img { position: relative; width: 116px; height: 116px; flex-shrink: 0; border-radius: 14px; overflow: hidden; background: #efe7df; }
+  .cf-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cf-card.off .cf-card-img img { filter: grayscale(70%); }
+  .cf-noimg { width: 100%; height: 100%; }
+  .cf-card-img button { position: absolute; right: 7px; bottom: 7px; width: 34px; height: 34px; border-radius: 50%; border: none; background: var(--brand); color: #fff !important; font-size: 21px; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+  .cf-tag { align-self: flex-start; font-size: 10.5px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; background: var(--brand); color: #fff; }
+  .cf-tag.t-new { background: #16a34a; }
+  .cf-tag.t-promo { background: #f59e0b; color: #2a1700; }
+  .cf-tag.t-off { background: #1d1410; }
+  .cf-empty { text-align: center; color: var(--mute); padding: 40px 0; }
+
+  .cf-foot { background: var(--night); color: rgba(255,255,255,.7); text-align: center; padding: 34px 18px 110px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; }
+  .cf-foot strong { color: #fff; font-size: 15px; }
+
+  .cf-float { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 400; width: min(520px, calc(100% - 28px)); display: flex; align-items: center; gap: 12px; background: var(--brand); color: #fff !important; border: none; border-radius: 16px; padding: 14px 18px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 16px 40px rgba(0,0,0,.3); animation: cfUp .35s ease both; }
+  .cf-float-n { background: rgba(255,255,255,.22); border-radius: 999px; padding: 2px 10px; font-size: 13px; }
+  .cf-float-v { margin-left: auto; }
+
+  .cf-over { position: fixed; inset: 0; z-index: 600; background: rgba(10,5,3,.6); display: flex; align-items: flex-end; justify-content: center; animation: cfFade .2s ease both; }
+  @keyframes cfFade { from { opacity: 0; } to { opacity: 1; } }
+  .cf-sheet { background: #fff; width: 100%; max-width: 560px; max-height: 92vh; border-radius: 24px 24px 0 0; display: flex; flex-direction: column; overflow: hidden; animation: cfSheet .3s cubic-bezier(.2,.9,.3,1) both; }
+  @keyframes cfSheet { from { transform: translateY(40px); opacity: .6; } to { transform: none; opacity: 1; } }
+  @media (min-width: 720px) { .cf-over { align-items: center; } .cf-sheet { border-radius: 24px; } }
+  .cf-sheet-img { position: relative; height: 240px; flex-shrink: 0; background: #efe7df; }
+  .cf-sheet-img img { width: 100%; height: 100%; object-fit: cover; }
+  .cf-sheet-tag { position: absolute; left: 16px; bottom: 14px; }
+  .cf-x { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; border: none; background: rgba(0,0,0,.55); color: #fff !important; font-size: 22px; line-height: 1; cursor: pointer; }
+  .cf-x-light { position: static; background: #f1ebe5; color: var(--ink) !important; }
+  .cf-sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid var(--line); }
+  .cf-sheet-head h2, .cf-sheet-body h2 { font-size: 21px; font-weight: 800; }
+  .cf-sheet-body { padding: 20px 22px; overflow-y: auto; flex: 1; }
+  .cf-sheet-desc { color: var(--mute); line-height: 1.6; margin-top: 6px; font-size: 14px; }
+  .cf-sheet-foot { display: flex; align-items: center; gap: 14px; padding: 14px 22px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+  .cf-sheet-foot > span { font-size: 20px; font-weight: 800; display: flex; flex-direction: column; line-height: 1.1; }
+  .cf-sheet-foot small { font-size: 12px; font-weight: 500; color: var(--mute); }
+  .cf-sheet-foot .cf-btn { margin-left: auto; flex: 1; max-width: 280px; }
+  .cf-line { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: flex-start; }
+  .cf-line img { width: 58px; height: 58px; border-radius: 12px; object-fit: cover; }
+  .cf-line-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .cf-line-txt strong { font-size: 14px; }
+  .cf-line-txt small { font-size: 12px; color: var(--mute); }
+  .cf-line b { font-size: 15px; white-space: nowrap; }
+  .cf-qty { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+  .cf-qty button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: #fff; cursor: pointer; font-weight: 700; }
+  .cf-qty button:last-child { background: var(--brand); border-color: var(--brand); color: #fff !important; }
+  .cf-warn { margin-top: 14px; background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; border-radius: 12px; padding: 10px 12px; font-size: 13px; }
+
+  @media (max-width: 640px) {
+    .cf-hero { min-height: 470px; }
+    .cf-facts { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .cf-ghost { display: none; }
+    .cf-grid { grid-template-columns: 1fr; }
+    .cf-card-img { width: 104px; height: 104px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cf *, .cf *::before, .cf *::after { animation: none !important; transition: none !important; }
+    .cf-intro { display: none; }
+  }
+`;
+
 const DEFAULT_STORE = {
   name: "Meu Restaurante",
   slogan: "O sabor que você ama, na porta da sua casa",
@@ -500,16 +639,38 @@ function CustomerArea({ products, store, categories, deliveryZones, user, onLogo
   const [couponMode,setCouponMode]=useState(null); // null | "input" | "applied"
   const [couponInput,setCouponInput]=useState("");
   const [couponState,setCouponState]=useState({status:"idle",coupon:null,error:null});
+  const [showIntro,setShowIntro]=useState(()=>{
+    try{
+      if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return false;
+      return sessionStorage.getItem(`cf-intro-${store.slug||store.id}`)!=="1";
+    }catch{return false;}
+  });
+  useEffect(()=>{
+    if(!showIntro)return;
+    try{sessionStorage.setItem(`cf-intro-${store.slug||store.id}`,"1");}catch{ /* sem sessionStorage */ }
+    const t=setTimeout(()=>setShowIntro(false),1700);
+    return ()=>clearTimeout(t);
+  },[showIntro,store.slug,store.id]);
+  useEffect(()=>{
+    if(step!=="menu"||typeof IntersectionObserver==="undefined")return;
+    const secs=[...document.querySelectorAll(".cf-sec")];
+    if(secs.length===0)return;
+    const io=new IntersectionObserver(entries=>{
+      entries.forEach(en=>{ if(en.isIntersecting)setActiveCategory(en.target.dataset.cat); });
+    },{rootMargin:"-140px 0px -60% 0px"});
+    secs.forEach(s=>io.observe(s));
+    return ()=>io.disconnect();
+  },[step,search,products,categories]);
+  useEffect(()=>{
+    const chip=document.querySelector(".cf-chips button.on");
+    if(chip&&chip.scrollIntoView)chip.scrollIntoView({block:"nearest",inline:"center"});
+  },[activeCategory]);
 
   const open = isStoreOpen(store);
   const sortedCats = [...categories].sort((a,b)=>a.order-b.order);
   const activeProducts = products.filter(p=>p.active);
-  const allCats = ["Todos",...sortedCats.map(c=>c.name)];
-  const filtered = activeProducts.filter(p=>{
-    const mc = activeCategory==="Todos"||p.category===activeCategory;
-    const ms = !search||p.name.toLowerCase().includes(search.toLowerCase());
-    return mc&&ms;
-  });
+  const q = search.trim().toLowerCase();
+  const filtered = activeProducts.filter(p=>!q||p.name.toLowerCase().includes(q)||(p.description||"").toLowerCase().includes(q));
 
   const cartTotal = cart.reduce((s,i)=>s+(i.price+i.extrasTotal)*i.qty,0);
   const cartCount = cart.reduce((s,i)=>s+i.qty,0);
@@ -786,156 +947,215 @@ function CustomerArea({ products, store, categories, deliveryZones, user, onLogo
   );
 
   const parsedC = selProduct?parseC(selProduct.complements):[];
+  const isImg = v => typeof v==="string" && (v.startsWith("data:")||v.startsWith("http"));
+  const money = v => "R$ "+Number(v||0).toFixed(2).replace(".",",");
+  const minFee = hasZones ? Math.min(...deliveryZones.map(z=>Number(z.fee))) : Number(store.delivery_fee||0);
+  const visibleCats = sortedCats.map(cat=>({cat,items:filtered.filter(p=>p.category===cat.name).sort((a,b)=>(a.position||0)-(b.position||0))})).filter(x=>x.items.length>0);
+  const topProducts = activeProducts.filter(p=>p.tag==="bestseller"&&!p.sold_out).slice(0,8);
+  const minOrder = Number(store.min_order||0);
+  const belowMin = minOrder>0 && cartTotal<minOrder;
+
+  function openProduct(p){ setSelProduct(p); setSelComplements({}); }
+  function quickAdd(e,p){
+    e.stopPropagation();
+    const c=parseC(p.complements);
+    if(c.length>0) openProduct(p); else addToCart(p,[],{});
+  }
+  function goToCat(cat){
+    setActiveCategory(cat.name);
+    const el=document.getElementById(`cat-${cat.id}`);
+    if(el){ const y=el.getBoundingClientRect().top+window.scrollY-130; window.scrollTo({top:y,behavior:"smooth"}); }
+  }
+  function goTo(id){ const el=document.getElementById(id); if(el){ const y=el.getBoundingClientRect().top+window.scrollY-70; window.scrollTo({top:y,behavior:"smooth"}); } }
+
+  const Logo = ({size,cls}) => (
+    <div className={cls} style={{width:size,height:size,borderRadius:store.logo_shape==="circle"?"50%":Math.round(size*0.24),fontSize:isImg(store.logo)?0:Math.round(size*0.5)}}>
+      {isImg(store.logo)?<img src={store.logo} alt={store.name} />:store.logo}
+    </div>
+  );
 
   return (
-    <div style={{minHeight:"100vh",background:"var(--bg)"}}>
+    <div className="cf">
       <style>{globalStyles}</style>
-      <div style={{position:"relative",height:260}}>
-        <img src={store.banner} alt="banner" style={{width:"100%",height:"100%",objectFit:"cover"}} />
-        <div style={{position:"absolute",inset:0,background:"linear-gradient(to bottom, rgba(0,0,0,0.05), rgba(20,5,5,0.85))"}} />
-        {/* User button top right */}
-        <div style={{position:"absolute",top:16,right:16,display:"flex",gap:8}}>
-          {currentUser?(
-            <>
-              <button onClick={()=>setShowHistory(true)} style={{background:"rgba(255,255,255,0.15)",backdropFilter:"blur(8px)",border:"none",color:"#fff",borderRadius:20,padding:"6px 14px",fontSize:12,fontWeight:700,cursor:"pointer"}}>📋 Pedidos</button>
-              <button onClick={()=>{localStorage.removeItem("billy_current_user");onLogout();}} style={{background:"rgba(255,255,255,0.15)",backdropFilter:"blur(8px)",border:"none",color:"#fff",borderRadius:20,padding:"6px 14px",fontSize:12,fontWeight:700,cursor:"pointer"}}>Sair</button>
-            </>
-          ):(
-            <button onClick={onLogout} style={{background:"rgba(255,255,255,0.15)",backdropFilter:"blur(8px)",border:"none",color:"#fff",borderRadius:20,padding:"6px 14px",fontSize:12,fontWeight:700,cursor:"pointer"}}>👤 Entrar</button>
-          )}
+      <style>{storeStyles}</style>
+
+      {showIntro&&(
+        <div className="cf-intro" aria-hidden="true">
+          <Logo size={110} cls="cf-intro-logo" />
+          <p className="cf-intro-name st">{store.name}</p>
         </div>
-        <div style={{position:"absolute",bottom:20,left:20,right:20,color:"#fff"}}>
-          <div style={{display:"flex",alignItems:"center",gap:14,marginBottom:10}}>
-            <div style={{width:60,height:60,background:"#fff",borderRadius:store.logo_shape==="circle"?"50%":14,display:"flex",alignItems:"center",justifyContent:"center",fontSize:(store.logo?.startsWith("data:")||store.logo?.startsWith("http"))?0:30,overflow:"hidden",border:"3px solid rgba(255,255,255,0.3)",flexShrink:0}}>
-              {(store.logo?.startsWith("data:")||store.logo?.startsWith("http"))?<img src={store.logo} alt="logo" style={{width:"100%",height:"100%",objectFit:"cover"}} />:store.logo}
-            </div>
-            <div>
-              <h1 className="st" style={{fontSize:28,color:store.title_color||"var(--brand)",textShadow:"0 2px 8px rgba(0,0,0,0.5)"}}>{store.name}</h1>
-              <p style={{fontSize:12,opacity:0.8,marginTop:2}}>{store.category}</p>
-              {currentUser&&<p style={{fontSize:11,opacity:0.7,marginTop:2}}>Olá, {currentUser.name}! 👋</p>}
-            </div>
+      )}
+
+      <header className="cf-top">
+        <div className="cf-top-in">
+          <Logo size={38} cls="cf-top-logo" />
+          <div className="cf-top-txt">
+            <strong>{store.name}</strong>
+            <span><i className="cf-dot" />Aberto · fecha às {store.close_time}</span>
           </div>
-          <p style={{fontSize:12,opacity:0.7,marginBottom:8,fontStyle:"italic"}}>{store.slogan} 🥰</p>
-          <div style={{display:"flex",gap:10,fontSize:11,flexWrap:"wrap"}}>
-            <span style={{background:"rgba(255,255,255,0.15)",padding:"3px 10px",borderRadius:20}}>🕐 {store.delivery_time}</span>
-            <span style={{background:"rgba(255,255,255,0.15)",padding:"3px 10px",borderRadius:20}}>📦 Mín. R$ {Number(store.min_order).toFixed(2)}</span>
-            <span style={{background:"rgba(255,255,255,0.15)",padding:"3px 10px",borderRadius:20}}>🛵 {hasZones?`A partir de R$ ${Math.min(...deliveryZones.map(z=>Number(z.fee))).toFixed(2)}`:`R$ ${Number(store.delivery_fee).toFixed(2)}`}</span>
-            <span style={{background:"#2ECC71",color:"#fff",padding:"3px 10px",borderRadius:20,fontWeight:700}}>● Aberto • Fecha {store.close_time}</span>
+          <div className="cf-top-act">
+            {currentUser?(
+              <>
+                <button className="cf-ghost" onClick={()=>setShowHistory(true)}>Pedidos</button>
+                <button className="cf-ghost" onClick={()=>{localStorage.removeItem("billy_current_user");onLogout();}}>Sair</button>
+              </>
+            ):(
+              <button className="cf-ghost" onClick={onLogout}>Entrar</button>
+            )}
+            <button className="cf-bag" onClick={()=>cartCount>0&&setShowCart(true)} aria-label="Ver sacola">
+              Sacola<span>{cartCount}</span>
+            </button>
           </div>
         </div>
-      </div>
+      </header>
 
-      <div style={{background:"#fff",padding:"12px 20px",boxShadow:"0 2px 8px rgba(0,0,0,0.06)"}}>
-        <div style={{position:"relative",maxWidth:600,margin:"0 auto"}}>
-          <span style={{position:"absolute",left:14,top:"50%",transform:"translateY(-50%)"}}>🔍</span>
-          <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Buscar produto..." style={{width:"100%",border:"2px solid #E5DDD5",borderRadius:12,padding:"10px 14px 10px 42px",fontSize:14,outline:"none"}} onFocus={e=>e.target.style.borderColor="var(--brand)"} onBlur={e=>e.target.style.borderColor="#E5DDD5"} />
+      <section className="cf-hero">
+        <img className="cf-hero-img" src={store.banner} alt="" />
+        <div className="cf-hero-shade" />
+        <div className="cf-hero-in">
+          <p className="cf-eyebrow"><i className="cf-dot" />Aberto agora · delivery até {store.close_time}</p>
+          <h1 className="st">{store.name}</h1>
+          {store.slogan&&<p className="cf-slogan">{store.slogan}</p>}
+          {currentUser&&<p className="cf-hello">Olá, {currentUser.name}!</p>}
+          <div className="cf-cta">
+            <button className="cf-btn" onClick={()=>goTo("cf-menu")}>Fazer meu pedido</button>
+            {topProducts.length>0&&<button className="cf-btn cf-btn-line" onClick={()=>goTo("cf-top")}>Ver os mais pedidos</button>}
+          </div>
+          <div className="cf-facts">
+            {store.delivery_time&&<div><b>{store.delivery_time}</b><span>Tempo de entrega</span></div>}
+            {minOrder>0&&<div><b>{money(minOrder)}</b><span>Pedido mínimo</span></div>}
+            <div><b>{money(minFee)}</b><span>{hasZones?"Taxa a partir de":"Taxa de entrega"}</span></div>
+            <div><b>Até {store.close_time}</b><span>Aberto hoje</span></div>
+          </div>
+        </div>
+      </section>
+
+      {topProducts.length>0&&!search&&(
+        <section className="cf-wrap cf-best" id="cf-top">
+          <h2 className="cf-h2">Os mais pedidos</h2>
+          <div className="cf-rail">
+            {topProducts.map(p=>(
+              <button key={p.id} className="cf-tile" onClick={()=>openProduct(p)}>
+                <div className="cf-tile-img"><img src={p.image} alt={p.name} loading="lazy" /><span className="cf-tag">Mais vendido</span></div>
+                <div className="cf-tile-body">
+                  <strong>{p.name}</strong>
+                  <div className="cf-tile-foot"><span>{money(p.price)}</span><i onClick={e=>quickAdd(e,p)} role="button" aria-label={`Adicionar ${p.name}`}>+</i></div>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <div className="cf-bar" id="cf-menu">
+        <div className="cf-wrap">
+          <div className="cf-search">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
+            <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Buscar no cardápio" />
+            {search&&<button onClick={()=>setSearch("")} aria-label="Limpar busca">×</button>}
+          </div>
+          <div className="cf-chips">
+            {visibleCats.map(({cat})=>(
+              <button key={cat.id} className={activeCategory===cat.name?"on":""} onClick={()=>goToCat(cat)}>{cat.name}</button>
+            ))}
+          </div>
         </div>
       </div>
 
-      <div style={{background:"#fff",borderBottom:"1px solid #E5DDD5",overflowX:"auto",whiteSpace:"nowrap",padding:"0 16px",position:"sticky",top:0,zIndex:100}}>
-        <div style={{display:"inline-flex",gap:4,padding:"10px 0"}}>
-          {allCats.map(cat=>(
-            <button key={cat} onClick={()=>setActiveCategory(cat)} style={{padding:"8px 16px",borderRadius:24,border:"none",cursor:"pointer",fontWeight:600,fontSize:13,background:activeCategory===cat?"var(--brand)":"var(--bg)",color:activeCategory===cat?"#fff":"#1A1A1A",whiteSpace:"nowrap",transition:"all 0.2s"}}>{cat}</button>
-          ))}
-        </div>
-      </div>
-
-      <div style={{maxWidth:900,margin:"0 auto",padding:"20px 16px"}}>
-        {sortedCats.filter(cat=>activeCategory==="Todos"||activeCategory===cat.name).map(cat=>{
-          const cp=filtered.filter(p=>p.category===cat.name).sort((a,b)=>(a.position||0)-(b.position||0));
-          if(cp.length===0)return null;
-          return (
-            <div key={cat.id} style={{marginBottom:32}}>
-              <h2 className="st" style={{fontSize:22,color:"var(--brand)",marginBottom:16,paddingBottom:8,borderBottom:"2px solid #E5DDD5"}}>{cat.name}</h2>
-              <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill, minmax(270px, 1fr))",gap:16}}>
-                {cp.map(p=>(
-                  <div key={p.id} onClick={()=>{setSelProduct(p);setSelComplements({});}} style={{background:"#fff",borderRadius:18,overflow:"hidden",cursor:"pointer",boxShadow:"0 2px 12px rgba(0,0,0,0.07)",transition:"transform 0.2s,box-shadow 0.2s",opacity:p.sold_out?0.6:1}} onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-3px)";e.currentTarget.style.boxShadow="0 8px 28px rgba(0,0,0,0.12)";}} onMouseLeave={e=>{e.currentTarget.style.transform="translateY(0)";e.currentTarget.style.boxShadow="0 2px 12px rgba(0,0,0,0.07)";}}>
-                    <div style={{position:"relative",height:190}}>
-                      <img src={p.image} alt={p.name} style={{width:"100%",height:"100%",objectFit:"cover",filter:p.sold_out?"grayscale(70%)":"none"}} />
-                      {p.tag&&!p.sold_out&&<div style={{position:"absolute",top:10,left:10}}><Badge tag={p.tag} /></div>}
-                      {p.sold_out&&<div style={{position:"absolute",top:10,left:10,background:"#1A1A1A",color:"#fff",fontSize:10,fontWeight:700,padding:"2px 8px",borderRadius:20,textTransform:"uppercase"}}>Esgotado</div>}
-                    </div>
-                    <div style={{padding:16}}>
-                      <h3 style={{fontSize:15,fontWeight:700,marginBottom:6}}>{p.name}</h3>
-                      <p style={{fontSize:12,color:"#9B8B7A",marginBottom:12,display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden"}}>{p.description}</p>
-                      <div style={{display:"flex",alignItems:"center",justifyContent:"space-between"}}>
-                        <span className="st" style={{fontSize:18,color:"var(--brand)"}}>R$ {Number(p.price).toFixed(2)}</span>
-                        {p.sold_out?(
-                          <span style={{fontSize:11,fontWeight:700,color:"#9B8B7A"}}>Indisponível</span>
-                        ):(
-                          <button onClick={e=>{e.stopPropagation();const c=parseC(p.complements);if(c.length>0){setSelProduct(p);setSelComplements({});}else{addToCart(p,[],{});}}} style={{background:"var(--brand)",color:"#fff",border:"none",borderRadius:10,width:36,height:36,fontSize:20,cursor:"pointer"}}>+</button>
-                        )}
-                      </div>
-                    </div>
+      <main className="cf-wrap cf-menu">
+        {visibleCats.length===0&&<p className="cf-empty">Nenhum item encontrado para "{search}".</p>}
+        {visibleCats.map(({cat,items})=>(
+          <section key={cat.id} id={`cat-${cat.id}`} data-cat={cat.name} className="cf-sec">
+            <h2 className="cf-h2">{cat.name}<small>{items.length} {items.length===1?"item":"itens"}</small></h2>
+            <div className="cf-grid">
+              {items.map(p=>(
+                <article key={p.id} className={`cf-card${p.sold_out?" off":""}`} onClick={()=>openProduct(p)}>
+                  <div className="cf-card-txt">
+                    {p.tag&&!p.sold_out&&<span className={`cf-tag t-${p.tag}`}>{TAG_LABELS[p.tag]}</span>}
+                    {p.sold_out&&<span className="cf-tag t-off">Esgotado</span>}
+                    <h3>{p.name}</h3>
+                    {p.description&&<p>{p.description}</p>}
+                    <b>{money(p.price)}</b>
                   </div>
-                ))}
-              </div>
+                  <div className="cf-card-img">
+                    {p.image?<img src={p.image} alt={p.name} loading="lazy" />:<div className="cf-noimg" />}
+                    {!p.sold_out&&<button onClick={e=>quickAdd(e,p)} aria-label={`Adicionar ${p.name}`}>+</button>}
+                  </div>
+                </article>
+              ))}
             </div>
-          );
-        })}
-      </div>
+          </section>
+        ))}
+      </main>
+
+      <footer className="cf-foot">
+        <Logo size={44} cls="cf-top-logo" />
+        <p><strong>{store.name}</strong></p>
+        {store.store_address&&<p>{store.store_address}</p>}
+        <p>Aberto das {store.open_time} às {store.close_time}</p>
+      </footer>
 
       {cartCount>0&&(
-        <button onClick={()=>setShowCart(true)} style={{position:"fixed",bottom:24,left:"50%",transform:"translateX(-50%)",background:"var(--brand)",color:"#fff",border:"none",borderRadius:14,padding:"15px 28px",fontWeight:800,fontSize:15,cursor:"pointer",boxShadow:"0 8px 28px rgba(139,26,26,0.4)",display:"flex",alignItems:"center",gap:12,zIndex:200,whiteSpace:"nowrap"}}>
-          <span style={{background:"rgba(255,255,255,0.25)",borderRadius:20,padding:"2px 10px",fontSize:13}}>{cartCount}</span>
-          Ver Carrinho
-          <span>R$ {cartTotal.toFixed(2)}</span>
+        <button className="cf-float" onClick={()=>setShowCart(true)}>
+          <span className="cf-float-n">{cartCount}</span>
+          <span>Ver sacola</span>
+          <span className="cf-float-v">{money(cartTotal)}</span>
         </button>
       )}
 
       {selProduct&&(
-        <div style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.6)",zIndex:500,display:"flex",alignItems:"flex-end",justifyContent:"center"}} onClick={()=>setSelProduct(null)}>
-          <div style={{background:"#fff",borderRadius:"22px 22px 0 0",width:"100%",maxWidth:560,maxHeight:"92vh",overflow:"auto"}} onClick={e=>e.stopPropagation()}>
-            <div style={{position:"relative",height:240}}>
-              <img src={selProduct.image} alt={selProduct.name} style={{width:"100%",height:"100%",objectFit:"cover",filter:selProduct.sold_out?"grayscale(70%)":"none"}} />
-              <button onClick={()=>setSelProduct(null)} style={{position:"absolute",top:14,right:14,background:"rgba(0,0,0,0.5)",color:"#fff",border:"none",borderRadius:"50%",width:34,height:34,cursor:"pointer"}}>✕</button>
-              {selProduct.tag&&!selProduct.sold_out&&<div style={{position:"absolute",top:14,left:14}}><Badge tag={selProduct.tag} /></div>}
-              {selProduct.sold_out&&<div style={{position:"absolute",top:14,left:14,background:"#1A1A1A",color:"#fff",fontSize:11,fontWeight:700,padding:"3px 10px",borderRadius:20,textTransform:"uppercase"}}>Esgotado</div>}
+        <div className="cf-over" onClick={()=>setSelProduct(null)}>
+          <div className="cf-sheet" onClick={e=>e.stopPropagation()}>
+            <div className="cf-sheet-img">
+              {selProduct.image&&<img src={selProduct.image} alt={selProduct.name} style={{filter:selProduct.sold_out?"grayscale(70%)":"none"}} />}
+              <button className="cf-x" onClick={()=>setSelProduct(null)} aria-label="Fechar">×</button>
+              {selProduct.tag&&!selProduct.sold_out&&<span className={`cf-tag t-${selProduct.tag} cf-sheet-tag`}>{TAG_LABELS[selProduct.tag]}</span>}
             </div>
-            <div style={{padding:24}}>
-              <h2 style={{fontWeight:800,fontSize:20,marginBottom:8}}>{selProduct.name}</h2>
-              <p style={{color:"#9B8B7A",lineHeight:1.7,marginBottom:16}}>{selProduct.description}</p>
+            <div className="cf-sheet-body">
+              <h2>{selProduct.name}</h2>
+              {selProduct.description&&<p className="cf-sheet-desc">{selProduct.description}</p>}
               <ComplementSelector complements={parsedC} selected={selComplements} onChange={setSelComplements} />
-              <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginTop:20,paddingTop:16,borderTop:"1px solid var(--bg)"}}>
-                <span className="st" style={{fontSize:22,color:"var(--brand)"}}>R$ {(Number(selProduct.price)+getExtrasTotal(parsedC,selComplements)).toFixed(2)}</span>
-                {selProduct.sold_out?(
-                  <span style={{background:"var(--bg)",color:"#9B8B7A",border:"none",borderRadius:12,padding:"13px 26px",fontWeight:800,fontSize:14}}>Esgotado</span>
-                ):(
-                  <button onClick={()=>addToCart(selProduct,parsedC,selComplements)} style={{background:"var(--brand)",color:"#fff",border:"none",borderRadius:12,padding:"13px 26px",fontWeight:800,fontSize:14,cursor:"pointer"}}>Adicionar</button>
-                )}
-              </div>
+            </div>
+            <div className="cf-sheet-foot">
+              <span>{money(Number(selProduct.price)+getExtrasTotal(parsedC,selComplements))}</span>
+              {selProduct.sold_out?(
+                <button className="cf-btn" disabled>Esgotado</button>
+              ):(
+                <button className="cf-btn" onClick={()=>addToCart(selProduct,parsedC,selComplements)}>Adicionar à sacola</button>
+              )}
             </div>
           </div>
         </div>
       )}
 
       {showCart&&(
-        <div style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.6)",zIndex:500,display:"flex",alignItems:"flex-end",justifyContent:"center"}} onClick={()=>setShowCart(false)}>
-          <div style={{background:"#fff",borderRadius:"22px 22px 0 0",width:"100%",maxWidth:560,maxHeight:"90vh",overflow:"auto"}} onClick={e=>e.stopPropagation()}>
-            <div style={{padding:"20px 24px",borderBottom:"1px solid var(--bg)",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
-              <h2 style={{fontWeight:800,fontSize:18}}>Seu Carrinho 🛒</h2>
-              <button onClick={()=>setShowCart(false)} style={{background:"var(--bg)",border:"none",borderRadius:"50%",width:34,height:34,cursor:"pointer"}}>✕</button>
+        <div className="cf-over" onClick={()=>setShowCart(false)}>
+          <div className="cf-sheet" onClick={e=>e.stopPropagation()}>
+            <div className="cf-sheet-head">
+              <h2>Sua sacola</h2>
+              <button className="cf-x cf-x-light" onClick={()=>setShowCart(false)} aria-label="Fechar">×</button>
             </div>
-            <div style={{padding:"16px 24px"}}>
+            <div className="cf-sheet-body">
               {cart.map(item=>(
-                <div key={item.cartId} style={{display:"flex",gap:14,marginBottom:18,paddingBottom:18,borderBottom:"1px solid var(--bg)"}}>
-                  <img src={item.image} alt={item.name} style={{width:60,height:60,borderRadius:10,objectFit:"cover"}} />
-                  <div style={{flex:1}}>
-                    <p style={{fontWeight:700,fontSize:14}}>{item.name}</p>
-                    {item.extrasText&&<p style={{fontSize:11,color:"#9B8B7A",marginTop:2}}>{item.extrasText}</p>}
-                    <div style={{display:"flex",alignItems:"center",gap:10,marginTop:8}}>
-                      <button onClick={()=>changeQty(item.cartId,-1)} style={{background:"var(--bg)",border:"none",width:26,height:26,borderRadius:"50%",cursor:"pointer",fontWeight:700}}>−</button>
-                      <span style={{fontWeight:700}}>{item.qty}</span>
-                      <button onClick={()=>changeQty(item.cartId,1)} style={{background:"var(--brand)",color:"#fff",border:"none",width:26,height:26,borderRadius:"50%",cursor:"pointer",fontWeight:700}}>+</button>
+                <div key={item.cartId} className="cf-line">
+                  {item.image&&<img src={item.image} alt="" />}
+                  <div className="cf-line-txt">
+                    <strong>{item.name}</strong>
+                    {item.extrasText&&<small>{item.extrasText}</small>}
+                    <div className="cf-qty">
+                      <button onClick={()=>changeQty(item.cartId,-1)} aria-label="Tirar um">−</button>
+                      <span>{item.qty}</span>
+                      <button onClick={()=>changeQty(item.cartId,1)} aria-label="Pôr mais um">+</button>
                     </div>
                   </div>
-                  <span className="st" style={{fontSize:16,color:"var(--brand)"}}>R$ {((item.price+item.extrasTotal)*item.qty).toFixed(2)}</span>
+                  <b>{money((item.price+item.extrasTotal)*item.qty)}</b>
                 </div>
               ))}
-              <div style={{background:"var(--bg)",borderRadius:12,padding:16,marginBottom:16}}>
-                <div style={{display:"flex",justifyContent:"space-between",fontWeight:800,fontSize:15}}><span>Subtotal</span><span style={{color:"var(--brand)"}}>R$ {cartTotal.toFixed(2)}</span></div>
-              </div>
-              <button onClick={()=>{setShowCart(false);setStep("checkout");}} style={{width:"100%",background:"var(--brand)",color:"#fff",border:"none",borderRadius:14,padding:16,fontWeight:800,fontSize:15,cursor:"pointer"}}>Finalizar Pedido →</button>
+              {belowMin&&<p className="cf-warn">O pedido mínimo é {money(minOrder)}. Faltam {money(minOrder-cartTotal)}.</p>}
+            </div>
+            <div className="cf-sheet-foot">
+              <span>{money(cartTotal)}<small>Subtotal</small></span>
+              <button className="cf-btn" disabled={cart.length===0} onClick={()=>{setShowCart(false);setStep("checkout");window.scrollTo(0,0);}}>Finalizar pedido</button>
             </div>
           </div>
         </div>
