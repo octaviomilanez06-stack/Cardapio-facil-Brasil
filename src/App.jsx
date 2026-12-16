@@ -2405,7 +2405,8 @@ export default function App() {
     setCoupons([]);
   }
 
-  if(loading)return <Spinner />;
+  // Na loja, a tela de carregamento fica vazia: a única animação de entrada é a do logo (cf-intro).
+  if(loading)return routeSlug ? <div style={{minHeight:"100vh",background:"#160b08"}} /> : <Spinner />;
 
   // Customer-facing menu at /loja/:slug
   if(routeSlug){
