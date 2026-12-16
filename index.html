@@ -1,12 +1,84 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>cardapio</title>
+    <meta name="google" content="notranslate" />
+    <title>Cardápio Fácil Brasil</title>
+    <style>
+      /* Abertura da loja (/loja/:slug): aparece já no primeiro instante, antes do app carregar. */
+      #cf-boot { position: fixed; inset: 0; z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #160b08; transition: background-color .45s ease; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+      #cf-boot.out { transform: translateY(-100%); transition: transform .55s cubic-bezier(.7,0,.3,1); }
+      #cf-boot .b-logo { width: 110px; height: 110px; border-radius: 26px; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,.35); font-size: 55px; line-height: 1; }
+      #cf-boot .b-logo.c { border-radius: 50%; }
+      #cf-boot .b-logo img { width: 100%; height: 100%; object-fit: cover; }
+      #cf-boot .b-name { margin: 0; padding: 0 24px; color: #fff; font-size: 30px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; text-align: center; }
+      #cf-boot.anim .b-logo { animation: cfbPop .7s cubic-bezier(.2,1.4,.4,1) both; }
+      #cf-boot.anim .b-name { animation: cfbUp .6s ease .25s both; }
+      @keyframes cfbPop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+      @keyframes cfbUp { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { #cf-boot, #cf-boot.out { transition: opacity .2s ease; transform: none; } #cf-boot.out { opacity: 0; } }
+    </style>
   </head>
   <body>
+    <script>
+      (function () {
+        var m = location.pathname.match(/^\/loja\/([^/?#]+)/);
+        if (!m) return;
+        var slug = decodeURIComponent(m[1]);
+        var isHex = function (c) { return typeof c === "string" && /^#[0-9a-f]{3,8}$/i.test(c); };
+        var isImg = function (l) { return typeof l === "string" && (l.indexOf("data:image/") === 0 || l.indexOf("https://") === 0 || l.indexOf("http://") === 0); };
+        var still = false, seen = false, info = null;
+        try { still = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+        try { seen = sessionStorage.getItem("cf-intro-" + slug) === "1"; } catch (e) {}
+        try { info = JSON.parse(localStorage.getItem("cf-store-" + slug) || "null"); } catch (e) {}
+
+        var boot = document.createElement("div");
+        boot.id = "cf-boot";
+        boot.setAttribute("aria-hidden", "true");
+        var animate = !still && !seen;
+        if (animate) boot.className = "anim";
+        document.body.appendChild(boot);
+        var shownAt = 0;
+
+        function fill(s) {
+          if (!s || boot.getAttribute("data-filled")) return;
+          boot.setAttribute("data-filled", "1");
+          if (isHex(s.color)) boot.style.backgroundColor = s.color;
+          var logo = document.createElement("div");
+          logo.className = "b-logo" + (s.shape === "circle" ? " c" : "");
+          if (isImg(s.logo)) { var img = document.createElement("img"); img.src = s.logo; img.alt = ""; logo.appendChild(img); }
+          else logo.textContent = s.logo || "🍽️";
+          boot.appendChild(logo);
+          if (s.name) {
+            var name = document.createElement("p");
+            name.className = "b-name";
+            name.textContent = s.name;
+            boot.appendChild(name);
+          }
+          shownAt = Date.now();
+        }
+        if (info) fill(info);
+
+        // Chamado pelo app quando os dados da loja chegam (s = null quando a loja não existe).
+        window.cfBootDone = function (s) {
+          if (boot.getAttribute("data-done")) return;
+          boot.setAttribute("data-done", "1");
+          try { sessionStorage.setItem("cf-intro-" + slug, "1"); } catch (e) {}
+          if (s) {
+            try { localStorage.setItem("cf-store-" + slug, JSON.stringify({ name: s.name, color: s.color, shape: s.shape, logo: s.logo && s.logo.length < 150000 ? s.logo : "" })); } catch (e) {}
+            if (isHex(s.color)) boot.style.backgroundColor = s.color;
+            fill(s);
+          }
+          var wait = s && animate ? Math.max(250, 1150 - (Date.now() - shownAt)) : 0;
+          setTimeout(function () {
+            boot.className += " out";
+            setTimeout(function () { if (boot.parentNode) boot.parentNode.removeChild(boot); }, 600);
+          }, wait);
+        };
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

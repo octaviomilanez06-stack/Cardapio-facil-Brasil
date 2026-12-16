@@ -87,13 +87,9 @@ const storeStyles = `
   .cf-wrap { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
   .cf-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; margin-right: 6px; box-shadow: 0 0 0 3px rgba(34,197,94,.25); vertical-align: 1px; }
 
-  .cf-intro { position: fixed; inset: 0; z-index: 1000; background: var(--brand); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; animation: cfIntroOut .55s cubic-bezier(.7,0,.3,1) 1.15s forwards; }
-  .cf-intro-logo { background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,.35); animation: cfPop .7s cubic-bezier(.2,1.4,.4,1) both; }
-  .cf-intro-logo img, .cf-top-logo img { width: 100%; height: 100%; object-fit: cover; }
-  .cf-intro-name { color: #fff; font-size: 30px; letter-spacing: 2px; animation: cfUp .6s ease .25s both; }
+  .cf-top-logo img { width: 100%; height: 100%; object-fit: cover; }
   @keyframes cfPop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   @keyframes cfUp { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
-  @keyframes cfIntroOut { to { transform: translateY(-100%); visibility: hidden; } }
 
   .cf-top { position: sticky; top: 0; z-index: 300; background: rgba(22,11,8,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #fff; }
   .cf-top-in { max-width: 1080px; margin: 0 auto; padding: 10px 18px; display: flex; align-items: center; gap: 12px; }
@@ -215,7 +211,6 @@ const storeStyles = `
   }
   @media (prefers-reduced-motion: reduce) {
     .cf *, .cf *::before, .cf *::after { animation: none !important; transition: none !important; }
-    .cf-intro { display: none; }
   }
 `;
 
@@ -639,18 +634,6 @@ function CustomerArea({ products, store, categories, deliveryZones, user, onLogo
   const [couponMode,setCouponMode]=useState(null); // null | "input" | "applied"
   const [couponInput,setCouponInput]=useState("");
   const [couponState,setCouponState]=useState({status:"idle",coupon:null,error:null});
-  const [showIntro,setShowIntro]=useState(()=>{
-    try{
-      if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return false;
-      return sessionStorage.getItem(`cf-intro-${store.slug||store.id}`)!=="1";
-    }catch{return false;}
-  });
-  useEffect(()=>{
-    if(!showIntro)return;
-    try{sessionStorage.setItem(`cf-intro-${store.slug||store.id}`,"1");}catch{ /* sem sessionStorage */ }
-    const t=setTimeout(()=>setShowIntro(false),1700);
-    return ()=>clearTimeout(t);
-  },[showIntro,store.slug,store.id]);
   useEffect(()=>{
     if(step!=="menu"||typeof IntersectionObserver==="undefined")return;
     const secs=[...document.querySelectorAll(".cf-sec")];
@@ -978,13 +961,6 @@ function CustomerArea({ products, store, categories, deliveryZones, user, onLogo
     <div className="cf">
       <style>{globalStyles}</style>
       <style>{storeStyles}</style>
-
-      {showIntro&&(
-        <div className="cf-intro" aria-hidden="true">
-          <Logo size={110} cls="cf-intro-logo" />
-          <p className="cf-intro-name st">{store.name}</p>
-        </div>
-      )}
 
       <header className="cf-top">
         <div className="cf-top-in">
@@ -2381,6 +2357,12 @@ export default function App() {
     load();
   },[routeSlug, isAdminRoute]);
 
+  // Quando a loja termina de carregar, a abertura do logo mostra a marca e sai de cena.
+  useEffect(()=>{
+    if(!routeSlug||loading||typeof window.cfBootDone!=="function")return;
+    window.cfBootDone(notFound?null:{name:store.name,logo:store.logo,color:store.title_color,shape:store.logo_shape});
+  },[routeSlug,loading,notFound,store.name,store.logo,store.title_color,store.logo_shape]);
+
   async function handleAuthenticated(newSession){
     setLoading(true);
     try{
@@ -2405,8 +2387,8 @@ export default function App() {
     setCoupons([]);
   }
 
-  // Na loja, a tela de carregamento fica vazia: a única animação de entrada é a do logo (cf-intro).
-  if(loading)return routeSlug ? <div style={{minHeight:"100vh",background:"#160b08"}} /> : <Spinner />;
+  // Na loja, a abertura do logo (#cf-boot, no index.html) cobre a tela enquanto os dados carregam.
+  if(loading)return routeSlug ? <style>{globalStyles}</style> : <Spinner />;
 
   // Customer-facing menu at /loja/:slug
   if(routeSlug){
