@@ -340,7 +340,7 @@ function ComplementSelector({ complements, selected, onChange }) {
         <div key={group.id} style={{marginBottom:16}}>
           <div style={{background:"var(--bg)",borderRadius:10,padding:"10px 14px",marginBottom:8}}>
             <p style={{fontWeight:700,fontSize:14}}>{group.title}</p>
-            <p style={{fontSize:11,color:"#9B8B7A"}}>Escolha até {group.max} opção{group.max>1?"ões":""}</p>
+            <p style={{fontSize:11,color:"#9B8B7A"}}>Escolha até {group.max} {group.max>1?"opções":"opção"}</p>
           </div>
           {group.options.map((opt,i)=>{
             const key=`${group.id}-${i}`;
